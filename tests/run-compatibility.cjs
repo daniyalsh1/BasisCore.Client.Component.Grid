@@ -30,7 +30,7 @@ try {
     return new Map(grid.members.filter(ts.isMethodDeclaration).map(method => [method.name.getText(source), method.getText(source)]));
   };
   const before = gridMethods(temp), after = gridMethods(root);
-  const sharedHooks = new Set(['setSource', 'displayRows', 'showUIProgress', 'hideUIProgress', 'onSelectionChange', 'resetSelectAll']);
+  const sharedHooks = new Set(['setSource', 'displayRows', 'showUIProgress', 'hideUIProgress', 'tryLoadData', 'onSelectionChange', 'resetSelectAll']);
   let methods = 0;
   for (const [name, code] of before) {
     if (sharedHooks.has(name)) continue;

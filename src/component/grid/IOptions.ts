@@ -20,6 +20,7 @@ export type IGridPresentation = {
   quickFilter?: string;
   view?: "table" | "list" | "grid" | "mobile";
   density?: "compact" | "comfortable";
+  // Overrides global search visibility; by default only filter: "simple" shows it.
   search?: boolean;
   rowActions?: boolean;
   titleKey?: string;
@@ -32,6 +33,14 @@ export type IGridPresentation = {
 };
 
 export type ExportType = "excel";
+
+export type IGridToolbarAction = {
+  id: string;
+  label: string;
+  icon?: string | (() => SVGSVGElement | HTMLImageElement);
+  cssClass?: string | string[];
+  onClick: (context: {event: MouseEvent; selectedRows: any[]}) => void;
+};
 
 export type FilterDataType = "text" | "select" | "autocomplete";
 
@@ -56,6 +65,8 @@ export type IGridOptions = {
   };
   rowMaker?: IRowMakerCallback;
   headerMaker?: IHeaderMakerCallback;
+  /** Optional Template 4 toolbar buttons from trusted application code. */
+  toolbarActions?: IGridToolbarAction[];
   direction: HtmlDirection;
   process: ProcessType;
   ProcessActionType?: {

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مسیرهای پروازی | Template 4</title>
+  <link rel="icon" href="/basisicon.ico">
+  <script src="/basiscore/basiscore.js"></script>
+  <style>
+    body { margin:0; background:#f5f7fb; color:#172b46; font:14px/1.8 Tahoma,sans-serif; }
+    main { max-width:1100px; margin:32px auto; padding:0 20px; }
+    header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:20px; }
+    h1 { margin:0; font-size:20px; }
+    .controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+    label { display:flex; align-items:center; gap:6px; font-size:12px; }
+    select { min-height:40px; max-width:100%; padding:6px 10px; border:1px solid #cdd7e8; border-radius:6px; background:white; color:inherit; font:inherit; }
+    output { display:block; min-height:24px; margin-top:12px; font-size:12px; color:#465a72; }
+    @media(max-width:600px) { main { margin:18px auto; padding:0 12px; } header { align-items:flex-start; flex-direction:column; } }
+  </style>
+  <script>
+    const rows=[
+      {route:'تهران ← دبی',airline:'Emirates',code:'EK-978',duration:150},
+      {route:'تهران ← استانبول',airline:'Turkish Airlines',code:'TK-879',duration:180},
+      {route:'تهران ← مشهد',airline:'Iran Air',code:'IR-214',duration:90},
+      {route:'شیراز ← دوحه',airline:'Qatar Airways',code:'QR-477',duration:110},
+      {route:'اصفهان ← دبی',airline:'flydubai',code:'FZ-123',duration:120},
+      {route:'تهران ← پاریس',airline:'Air France',code:'AF-739',duration:420},
+    ];
+    const options={
+      culture:{template:'template4',deviceId:1,labels:{refresh:'تازه‌سازی',loading:'در حال بارگذاری مسیرها...',pageSize:'نمایش در صفحه'}},
+      direction:'rtl',process:'client',filter:'simple',refresh:true,refreshSourceId:'loading.refresh',paging:[6],rowNumber:'#',
+      headerMaker:()=>'<h3>لیست مسیرهای پروازی</h3>',
+      columns:{route:{title:'مسیر پرواز'},airline:{title:'ایرلاین'},code:{title:'کد مسیر'},duration:{title:'مدت سفر (دقیقه)'}},
+      presentation:{view:innerWidth<600?'mobile':'table',titleKey:'route'},
+    };
+    var host={repositories:{'grid.grid':'/basiscore-grid/basiscore.grid.js'},sources:{'loading.rows':rows}};
+    let refreshTimer;
+    // Demo-only latency: the component itself never delays or fabricates a response.
+    function refreshRows(args) {
+      if(!args?.source?.rows?.length)return;
+      clearTimeout(refreshTimer);
+      refreshTimer=setTimeout(()=>{
+        $bc.setSource('loading.rows',rows);
+        document.getElementById('updated').textContent='آخرین به‌روزرسانی: '+new Intl.DateTimeFormat('fa-IR',{timeStyle:'medium',timeZone:'Asia/Tehran'}).format(new Date());
+      },1800);
+    }
+    function instance() { return $bc.all.flatMap(wrapper=>wrapper.GetComponentList()).find(command=>command.manager?.gridInstance).manager.gridInstance; }
+    function changeView(select) { instance().materialTemplate.updatePresentation({view:select.value}); }
+    function changeLoader(select) {
+      const grid=instance();
+      grid.options.loader=({default:true,none:false,image:'/basisicon.ico',custom:()=>'<strong>در حال دریافت مسیرها...</strong>'})[select.value];
+      grid.materialTemplate.setLoading(false);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>مسیرهای پروازی</h1>
+      <div class="controls">
+        <label>نما <select id="view" onchange="changeView(this)"><option value="table">جدول</option><option value="mobile">موبایل</option></select></label>
+        <label>نشانگر بارگذاری <select id="loader" onchange="changeLoader(this)"><option value="default">پیش‌فرض</option><option value="none">خاموش</option><option value="image">تصویر سفارشی</option><option value="custom">HTML سفارشی</option></select></label>
+      </div>
+    </header>
+    <div id="loading-grid"><basis core="component.grid.grid" run="atclient" datamembername="loading.rows" options="options"></basis></div>
+    <basis core="callback" run="atclient" triggers="loading.refresh" method="refreshRows"></basis>
+    <output id="updated" aria-live="polite"></output>
+  </main>
+  <script>document.getElementById('view').value=options.presentation.view;</script>
+</body>
+</html>

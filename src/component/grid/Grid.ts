@@ -1751,7 +1751,7 @@ export default class Grid implements IGrid {
   }
 
   private showUIProgress(): void {
-    if (this.materialTemplate) return;
+    if (this.materialTemplate) return this.materialTemplate.setLoading(true);
     if (this.options.loader) {
       switch (typeof this.options.loader) {
         case "function": {
@@ -1773,7 +1773,7 @@ export default class Grid implements IGrid {
   }
 
   private hideUIProgress(): void {
-    if (this.materialTemplate) return;
+    if (this.materialTemplate) return this.materialTemplate.setLoading(false);
     if (this.options.loader) {
       switch (typeof this.options.loader) {
         case "function": {
@@ -1793,6 +1793,7 @@ export default class Grid implements IGrid {
   }
 
   public tryLoadData() {
+    this.materialTemplate?.cancelPendingFilter();
     const data = {
       pageNumber: this.processManager.pageNumber + 1,
       filter: this.processManager.filter,
@@ -1808,11 +1809,16 @@ export default class Grid implements IGrid {
     ) {
       delete data.filter;
     }
-    this.showUIProgress();
-    this._onSignalSourceCallback({
-      ...data,
-      ...{ urlencoded: encodeURIComponent(JSON.stringify(data)) },
-    });
+    try {
+      this.showUIProgress();
+      this._onSignalSourceCallback({
+        ...data,
+        ...{ urlencoded: encodeURIComponent(JSON.stringify(data)) },
+      });
+    } catch (error) {
+      this.materialTemplate?.setLoading(false);
+      throw error;
+    }
   }
 
   public onSelectionChange() {

@@ -34,6 +34,7 @@ const cases = [
         page.on('pageerror',error=>errors.push(error.message));
         await page.route('https://basispanel.ir/asset/css/LineIcons.css',route=>route.fulfill({contentType:'text/css',body:''}));
         const configure = (scenario.guide===undefined ? 'delete options.guide;' : `options.guide=${JSON.stringify(scenario.guide)};`) +
+          (scenario.first==='Search' ? 'options.presentation.search=true;' : '') +
           (scenario.noSteps ? 'Object.values(options.columns).forEach(column=>delete column.guide);' : '') +
           (scenario.inactive ? 'Object.values(options.columns).forEach(column=>column.guide.status="inactive");' : '');
         await page.route(url,route=>route.fulfill({contentType:'text/html',body:fixture.replace('var host=',`${configure}\nvar host=`)}));
@@ -60,7 +61,6 @@ const cases = [
         await page.close();
       }
     }
-    // The actual studio JSON editor must preserve booleans/partial objects through validation and reload.
     const panel = await browser.newPage();
     await panel.addInitScript(() => history.replaceState({level:'corporate',levelId:2,moduleId:1,pageId:3}, ''));
     await panel.route(url, route => route.fulfill({contentType:'text/html',body:fixture
@@ -85,6 +85,7 @@ const cases = [
     await panel.locator('dialog.bc-guide').waitFor();
     assert.equal(await panel.locator('dialog.bc-guide').count(),1);
     await panel.close();
+    // The actual studio JSON editor must preserve booleans/partial objects through validation and reload.
     const studio=await browser.newPage({viewport:{width:1280,height:900}});
     const errors=[];
     studio.on('pageerror',error=>errors.push(error.message));

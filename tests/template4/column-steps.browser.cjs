@@ -17,6 +17,7 @@ const settle = page => page.evaluate(() => new Promise(resolve => requestAnimati
       window.sampleAction=key => window.calls.push(key);
       window.gridInstance=() => window.$bc.all.flatMap(w => w.GetComponentList()).find(c => c.manager?.gridInstance).manager.gridInstance;
       const options=window.gridInstance().options;
+      window.gridInstance().materialTemplate.updatePresentation({search:true});
       options.guide.steps=[
         {id:'search',target:'list.search',title:'Search',description:'Global steps also coexist with columns.',priority:0},
         {id:'pagination',target:'list.pagination',title:'Paging',description:'Global priority between column steps.',priority:25}

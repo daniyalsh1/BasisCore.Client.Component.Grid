@@ -12,8 +12,31 @@ const assert = require('node:assert/strict');
     const selected=()=>page.evaluate(()=>window.$bc.all.flatMap(runtime=>runtime.GetComponentList())
       .find(component=>component.manager?.gridInstance?.options.culture.template==='template4')
       .manager.gridInstance.getSelectedRows().map(row=>row.id));
+    await page.addStyleTag({content:`
+      tbody [data-sys-tr]:nth-child(2n) { background-color: #f4f4f4 !important; }
+      tbody [data-sys-tr]:hover { background-color: #cfd6dc !important; }
+    `});
+    const stripe=host.locator('tbody > tr').nth(1);
+    const rowPaint=()=>stripe.evaluate(row=>{
+      const first=getComputedStyle(row.firstElementChild),last=getComputedStyle(row.lastElementChild);
+      return {row:getComputedStyle(row).backgroundColor,cell:first.backgroundColor,
+        corners:[first.borderStartStartRadius,first.borderEndStartRadius,last.borderStartEndRadius,last.borderEndEndRadius]};
+    });
+    const idle=await rowPaint();
+    assert.equal(await stripe.getAttribute('data-sys-tr'),'','Legacy row marker must remain available');
+    assert.equal(idle.row,'rgba(0, 0, 0, 0)','Panel theme must not paint a square layer behind striped cells');
+    await stripe.hover();
+    const hover=await rowPaint();
+    assert.equal(hover.row,idle.row,'Hover must not paint a square layer behind rounded cells');
+    assert.notEqual(hover.cell,idle.cell,'Hover must remain visible on the cells');
+    assert.deepEqual(hover.corners,idle.corners);
     await host.locator('tbody input[type=checkbox]').first().check();
     await host.locator('tbody input[type=checkbox]').nth(1).check();
+    await page.mouse.move(0,0);
+    const checked=await rowPaint();
+    assert.equal(checked.row,idle.row,'Selection must not paint a square layer behind rounded cells');
+    assert.notEqual(checked.cell,idle.cell,'Selection must remain visible on the cells');
+    assert.deepEqual(checked.corners,idle.corners);
     assert.equal((await selected()).length,2);
     const single=page.locator('.template-card[data-index="1"]');
     assert.match(await single.innerText(),/انتخاب تکی/);

@@ -19,7 +19,7 @@ try {
     filter:'advanced', process:'client', paging:[6,8,12], selectable:'multi', selectAll:true, rowNumber:'',
     culture:{deviceId:1,template:'template4',labels:{}},
     columns:{name:{title:'Name'},count:{title:'Count',filter:false},city:{title:'City',filterData:{type:'select'}}},
-    presentation:{view:'table',density:'comfortable'},
+    presentation:{view:'table',density:'comfortable',search:true},
   },()=>{},data=>selected=data);
   instance.setSource(rows);
   const count = () => host.querySelectorAll('tbody tr').length;
@@ -37,6 +37,7 @@ try {
   instance.materialTemplate.setPageSize(8);
   assert(count() === 8, 'Change page size');
   const search = host.querySelector('.search-field input');
+  assert(search.getClientRects().length > 0, 'Explicit global search in advanced mode');
   search.value = 'Row 1'; search.dispatchEvent(new Event('input'));
   assert(count() === 3, 'Search across columns');
   const city = host.querySelector('[aria-label="City"]');

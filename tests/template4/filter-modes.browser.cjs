@@ -8,19 +8,19 @@ const assert = require('node:assert/strict');
     const errors = [];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto((process.env.GRID_STUDIO_URL || 'http://localhost:18477/component/configuration/mobileDesign/template4.html'));
-    await page.locator('[data-engine=basiscore-component] tbody tr').first().waitFor();
+    await page.waitForFunction(() => typeof window.grid?.Grid === 'function');
 
     // Native options, not dashboard mapping: filter wins over every presentation style.
     const cases = await page.evaluate(()=>{
       const check = (condition,message)=>{if(!condition) throw new Error(message);};
       let cases=0;
-      for(const filter of ['simple','row','none','advanced']) {
+      for(const filter of [undefined,false,'simple','row','none','advanced']) {
         for(const filterMode of [undefined,'panel','header','columns']) {
           for(const view of ['table','mobile']) {
             const host=document.createElement('div');document.body.append(host);
             const instance=new window.grid.Grid(host,{
               culture:{deviceId:1,template:'template4',labels:{advancedFilters:'Advanced filters',filters:'Column filters'}},
-              filter,process:'client',paging:false,rowNumber:'',direction:'ltr',
+              ...(filter===undefined?{}:{filter}),process:'client',paging:false,rowNumber:'',direction:'ltr',
               columns:{name:{title:'Name',filterData:{type:'text'}},status:{title:'Status',filterData:{type:'select'}},count:{title:'Count',filter:false}},
               presentation:{view,filterMode,quickFilter:'status'},
             },()=>{},()=>{});
@@ -28,6 +28,9 @@ const assert = require('node:assert/strict');
             const headerCount=host.querySelectorAll('thead [data-column-filter]').length;
             const toggle=host.querySelector('button.button');
             const visible=element=>!!element.getClientRects().length;
+            const simple=filter===undefined||filter==='simple';
+            const search=host.querySelector('.search-field input');
+            check(visible(search)===simple,`${filter}/${filterMode}/${view}: default global search must follow simple mode`);
             check(headerCount===(filter==='row'&&view==='table'?2:0),`${filter}/${filterMode}/${view}: header eligibility`);
             if(filter==='advanced'||(filter==='row'&&view!=='table')) {
               check(visible(toggle),`${filter}/${view}: missing filter toggle`);
@@ -57,17 +60,28 @@ const assert = require('node:assert/strict');
             } else {
               check(!visible(toggle)&&!visible(host.querySelector('.filter-panel')),`${filter}: column panel must be hidden`);
             }
-            if(filter==='simple'||filter==='none') check(host.querySelectorAll('[data-quick-filter]').length===0,'Disabled column filtering still has quick filters');
-            const search=host.querySelector('.search-field input');
-            search.value='Other';search.dispatchEvent(new Event('input'));
-            check(host.querySelectorAll('tbody tr,.mobile-row').length===1,'Independent global search regressed');
+            if(simple||filter==='none'||filter===false) check(host.querySelectorAll('[data-quick-filter]').length===0,'Disabled column filtering still has quick filters');
+            for(const override of [false,true,undefined]) {
+              instance.materialTemplate.updatePresentation({search:override});
+              const expected=override??simple;
+              check(visible(search)===expected,`${filter}/${filterMode}/${view}/${override}: explicit search override`);
+              if(expected) {
+                search.value='Other';search.dispatchEvent(new Event('input'));
+                check(host.querySelectorAll('tbody tr,.mobile-row').length===1,'Visible global search regressed');
+                search.value='';search.dispatchEvent(new Event('input'));
+                check(host.querySelectorAll('tbody tr,.mobile-row').length===3,'Clear visible global search');
+              } else {
+                search.focus();
+                check(document.activeElement!==search,'Hidden global search must not receive focus');
+              }
+            }
             host.remove();cases++;
           }
         }
       }
       return cases;
     });
-    assert.equal(cases,32);
+    assert.equal(cases,48);
 
     // Studio chooses the native flag, persists it and never enables both interfaces.
     const grid=page.locator('[data-grid-slot=material]');
@@ -165,6 +179,6 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(()=>/native BasisCore.*checks passed|FAILED/.test(document.getElementById('result').textContent));
     assert.match(await page.locator('#result').innerText(),/^All \d+ checks passed; 4 native BasisCore/);
     assert.deepEqual(errors,[]);
-    console.log('Filter modes: 32 native combinations, mobile row-only typed panel, exact selects, view/config preservation, desktop advanced, JSON persistence, global search and native/Classic checks passed.');
+    console.log('Filter modes: 48 native combinations and 144 search overrides/defaults, mobile row-only typed panel, exact selects, view/config preservation, desktop advanced, JSON persistence, global search and native/Classic checks passed.');
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

@@ -1,6 +1,6 @@
 import type Grid from "./Grid";
 import GridRow from "./GridRow";
-import { IExportInfo, IGridPresentation } from "./IOptions";
+import { FilterDataType, IExportInfo, IGridPresentation } from "./IOptions";
 import { IGridColumnInfo } from "../../type-alias";
 import { ColumnType } from "../../enum";
 import lineIcon from "./LineIcon";
@@ -30,7 +30,11 @@ export default class MaterialTemplate {
   readonly process: ProcessManager;
   private rows: GridRow[] = [];
   private source: any[] = [];
-  private body = element("div");
+  private body = element("div", "grid-data-body");
+  private content = element("div", "grid-data-content");
+  private loadingOverlay = element("div", "grid-loading-overlay");
+  private loadingContent = element("div", "grid-loading-content");
+  private loadingMessage = element("span", "grid-loading-message");
   private sectionHeader = element("div", "grid-section-header");
   private headerContent = element("div", "grid-header-content");
   private toolbar = element("div", "preview-toolbar");
@@ -44,16 +48,17 @@ export default class MaterialTemplate {
   private filterButton: HTMLButtonElement;
   private settingsButton: HTMLButtonElement;
   private guideButton?: HTMLButtonElement;
-  private menuObserver?: MutationObserver;
-  private footer = element("div", "pagination");
-  private resultCount = element("span");
-  private pageLabel = element("span");
   public guideConfig?: () => GridGuideConfig | null;
 
   public openGuide(trigger?: HTMLElement) {
     const config = this.guideConfig?.();
     if (config) this.guide?.start(trigger, config);
   }
+  private menuObserver?: MutationObserver;
+  private menuAnchors = new WeakMap<HTMLElement, {element: Element; bounds: DOMRect}>();
+  private footer = element("div", "pagination");
+  private resultCount = element("span");
+  private pageLabel = element("span");
   private pageNumbers = element("span", "page-numbers");
   private pageSize = element("select");
   private pagingControls = element("div");
@@ -63,6 +68,7 @@ export default class MaterialTemplate {
   private from = 0;
   private to = 0;
   private showFilters = false;
+  private filterTimer?: ReturnType<typeof setTimeout>;
   private queryInput = element("input");
   private clearSelection: HTMLButtonElement;
   private mobileTools = element("div", "mobile-tools");
@@ -72,6 +78,12 @@ export default class MaterialTemplate {
 
   constructor(private owner: Grid, private container: HTMLElement, private defaultLabels: Record<string, string>) {
     const options = owner.options;
+    this.loadingOverlay.hidden = true;
+    this.loadingOverlay.setAttribute("role", "status");
+    this.loadingOverlay.setAttribute("aria-live", "polite");
+    this.loadingOverlay.append(this.loadingContent, this.loadingMessage);
+    this.content.setAttribute("aria-busy", "false");
+    this.body.append(this.content, this.loadingOverlay);
     this.columns = Object.entries(options.columns || {}).map(([name, definition]) => ({
       name, title: name, source: name, sort: options.sorting, filter: true, type: ColumnType.data,
       ...(typeof definition === "string" ? {title: definition} : definition),
@@ -110,12 +122,10 @@ export default class MaterialTemplate {
     const input = this.queryInput;
     input.placeholder = this.label("searchPlaceholder", "") || "جستجو در داده‌ها";
     input.setAttribute("aria-label", input.placeholder);
-    input.addEventListener("input", () => {
+    this.bindTextFilter(input, () => {
       this.process.query = input.value.toLowerCase();
       if (this.remoteSearch && options.filter === "simple") this.process.filter = this.process.query;
-      this.process.pageNumber = 0;
-      this.process.applyUserAction(this.headerFilters ? "text" : "select");
-    });
+    }, () => this.headerFilters ? "text" : "select");
     this.search.append(this.icon("searchIcon"), input, element("kbd", "", "⌘ K"));
     this.filterButton = element("button", "button button-outlined advanced-filter-button");
     this.filterButton.type = "button";
@@ -143,6 +153,7 @@ export default class MaterialTemplate {
     this.selectionSummary.append(this.selectedCount, this.mobileBulkActions, this.clearSelection);
     this.settingsButton = this.iconButton("settingsIcon", this.label("tableSettings", "تنظیمات جدول"), () => this.presentation.onSettings?.());
     toolbar.append(this.search, element("div", "toolbar-spacer"), this.selectionSummary, this.settingsButton);
+    this.appendToolbarActions();
     if (options.refresh) {
       const refreshContainer = element("div");
       refreshContainer.setAttribute("data-bc-refresh-container", "");
@@ -288,15 +299,25 @@ export default class MaterialTemplate {
               if (!menu.matches(":popover-open")) target.classList.remove("show");
             });
           }
+          // Legacy widget offsets (including !important) must not reposition a viewport popover.
+          Object.entries({position: "fixed", inset: "auto", margin: "0", transform: "none", translate: "none",
+            rotate: "none", scale: "none", transition: "none", "box-sizing": "border-box",
+            "max-width": "calc(100vw - 16px)", "max-height": "calc(100vh - 16px)", overflow: "auto"})
+            .forEach(([property, value]) => menu.style.setProperty(property, value, "important"));
           if (!menu.matches(":popover-open")) menu.showPopover();
-          const anchor = (target.querySelector(".icon") || target).getBoundingClientRect();
+          const trigger = target.querySelector(".icon") || target;
+          const anchor = trigger.getBoundingClientRect();
+          this.menuAnchors.set(menu, {element: trigger, bounds: anchor});
           const bounds = menu.getBoundingClientRect();
-          menu.style.left = `${Math.max(8, Math.min(anchor.left + (anchor.width - bounds.width) / 2, innerWidth - bounds.width - 8))}px`;
-          menu.style.top = `${Math.max(8, Math.min(anchor.bottom + 4, innerHeight - bounds.height - 8))}px`;
+          const top = anchor.bottom + 4 + bounds.height > innerHeight - 8 && anchor.top - bounds.height - 4 >= 8
+            ? anchor.top - bounds.height - 4 : Math.max(8, Math.min(anchor.bottom + 4, innerHeight - bounds.height - 8));
+          menu.style.setProperty("left", `${Math.max(8, Math.min(anchor.left + (anchor.width - bounds.width) / 2, innerWidth - bounds.width - 8))}px`, "important");
+          menu.style.setProperty("top", `${top}px`, "important");
         }
       });
       this.menuObserver.observe(container, {subtree: true, attributes: true, attributeFilter: ["class"]});
-      container.addEventListener("scroll", this.closeMenus, true);
+      window.addEventListener("scroll", this.closeMenus, true);
+      window.addEventListener("resize", this.closeMenus);
     }
     if (options.paging) container.append(this.footer);
     container.classList.toggle("has-pagination", Boolean(options.paging));
@@ -339,16 +360,71 @@ export default class MaterialTemplate {
   private closeMenus = (event?: Event) => {
     if (event?.target instanceof HTMLElement && event.target.closest(".iconsDetail[popover]")) return;
     this.container.querySelectorAll<PopoverElement>(".iconsOperations.show .iconsDetail").forEach(menu => {
+      const anchor = this.menuAnchors.get(menu);
+      if (event?.type === "scroll" && anchor && !(event.target instanceof Node && this.container.contains(event.target))) {
+        const bounds = anchor.element.getBoundingClientRect();
+        // Ignore queued outer-page scrolls, retaining legacy dismissal for grid scrolling.
+        if (bounds.left === anchor.bounds.left && bounds.top === anchor.bounds.top) return;
+      }
       if (typeof menu.hidePopover === "function" && menu.matches(":popover-open")) menu.hidePopover();
       menu.closest(".iconsOperations")?.classList.remove("show");
     });
   };
 
+  private positionLoading = () => {
+    if (this.loadingOverlay.hidden) return;
+    // Center inside the visible part of a long table or mobile list, not below the fold.
+    const bounds = this.body.getBoundingClientRect();
+    this.loadingOverlay.style.top = `${Math.max(0, -bounds.top)}px`;
+    this.loadingOverlay.style.bottom = `${Math.max(0, bounds.bottom - innerHeight)}px`;
+    this.loadingOverlay.style.left = `${Math.max(0, -bounds.left)}px`;
+    this.loadingOverlay.style.right = `${Math.max(0, bounds.right - innerWidth)}px`;
+  };
+
+  setLoading(active: boolean) {
+    const loader = this.owner.options.loader;
+    const loading = active && Boolean(loader);
+    this.loadingContent.replaceChildren();
+    if (loading) {
+      this.closeMenus();
+      if (typeof loader === "function") this.loadingContent.innerHTML = loader();
+      else if (typeof loader === "string") {
+        const image = element("img", "grid-loading-image");
+        image.alt = "";
+        image.src = loader;
+        this.loadingContent.append(image);
+      } else {
+        const indicator = element("div", "grid-loading-default");
+        indicator.setAttribute("aria-hidden", "true");
+        this.loadingContent.append(indicator);
+      }
+    }
+    this.loadingMessage.textContent = loading
+      ? this.label("loading", this.owner.options.direction === "ltr" ? "Loading..." : "در حال بارگذاری...") : "";
+    this.loadingOverlay.hidden = !loading;
+    this.body.toggleAttribute("data-process", loading);
+    this.content.setAttribute("aria-busy", String(loading));
+    this.container.querySelector(".refresh-button")?.setAttribute("aria-busy", String(loading));
+    if (loading) {
+      if (this.body.offsetHeight < 96) this.body.style.minHeight = "96px";
+      window.addEventListener("scroll", this.positionLoading, true);
+      window.addEventListener("resize", this.positionLoading);
+      this.positionLoading();
+    } else {
+      this.body.style.minHeight = "";
+      window.removeEventListener("scroll", this.positionLoading, true);
+      window.removeEventListener("resize", this.positionLoading);
+    }
+  }
+
   dispose() {
+    this.cancelPendingFilter();
+    this.setLoading(false);
     this.guide?.close();
     this.closeMenus();
     this.menuObserver?.disconnect();
-    this.container.removeEventListener("scroll", this.closeMenus, true);
+    window.removeEventListener("scroll", this.closeMenus, true);
+    window.removeEventListener("resize", this.closeMenus);
     this.container.classList.remove("preview-content", "has-pagination");
     this.container.removeAttribute("data-bc-grid-template");
     this.container.removeAttribute("data-bc-filter-mode");
@@ -395,7 +471,11 @@ export default class MaterialTemplate {
 
   setSource(source: any[]) {
     this.source = source;
-    this.createFilters();
+    // Keep text inputs mounted while server replies replace rows.
+    this.filters.querySelectorAll<HTMLSelectElement>("select[data-panel-filter]").forEach(select => {
+      const column = this.columns.find(column => column.name === select.dataset.panelFilter);
+      if (column) this.populateFilterSelect(select, column);
+    });
     this.createQuickFilters();
   }
 
@@ -471,7 +551,7 @@ export default class MaterialTemplate {
 
   updatePresentation(presentation: IGridPresentation) {
     this.owner.options.presentation = {...this.presentation, ...presentation};
-    this.search.style.display = this.presentation.search === false ? "none" : "";
+    this.search.style.display = (this.presentation.search ?? (this.owner.options.filter === "simple")) ? "" : "none";
     this.settingsButton.style.display = this.presentation.onSettings ? "" : "none";
     this.createFilters();
     this.updateFilterButton();
@@ -485,9 +565,98 @@ export default class MaterialTemplate {
     this.toolbar.style.display = hasTools ? "" : "none";
   }
 
+  private appendToolbarActions() {
+    const actions = this.owner.options.toolbarActions;
+    if (!Array.isArray(actions)) return;
+
+    const ids = new Set<string>();
+    for (const action of actions) {
+      if (typeof action?.id !== "string" || typeof action.label !== "string" ||
+          !action.id.trim() || !action.label.trim() || typeof action.onClick !== "function") continue;
+      const id = action.id.trim();
+      if (ids.has(id)) continue;
+      ids.add(id);
+
+      const button = element("button", "button button-outlined grid-toolbar-action", action.label);
+      button.type = "button";
+      button.dataset.gridToolbarAction = id;
+      const classes = Array.isArray(action.cssClass) ? action.cssClass : [action.cssClass];
+      for (const value of classes) {
+        if (typeof value === "string") button.classList.add(...value.split(/[\t\n\f\r ]+/).filter(Boolean));
+      }
+      let icon: Element | undefined;
+      if (typeof action.icon === "string" && /^lni-[a-z0-9-]+$/.test(action.icon)) {
+        icon = element("i", "lni " + action.icon);
+      } else if (typeof action.icon === "function") {
+        // Trusted widget code supplies a fresh icon node, not an HTML string.
+        try {
+          const node = action.icon();
+          if ((node instanceof SVGSVGElement || node instanceof HTMLImageElement) && !node.parentNode) icon = node;
+        } catch (error) {
+          console.warn("Grid toolbar icon could not be created:", id, error);
+        }
+      }
+      if (icon) {
+        icon.classList.add("grid-toolbar-action-icon");
+        icon.setAttribute("aria-hidden", "true");
+        icon.removeAttribute("tabindex");
+        if (icon instanceof SVGSVGElement) icon.setAttribute("focusable", "false");
+        if (icon instanceof HTMLImageElement) icon.alt = "";
+        button.prepend(icon);
+      }
+      const onClick = action.onClick;
+      button.addEventListener("click", event => onClick({event, selectedRows: this.owner.getSelectedRows()}));
+      this.toolbar.append(button);
+    }
+  }
+
   private filterValues(column: IGridColumnInfo) {
     return column.filterData?.fixValues || Array.from(new Set(this.source.map(row =>
       String((typeof column.source === "function" ? column.source(row) : row[column.source]) ?? "")))).filter(Boolean).map(value => ({id: value, value}));
+  }
+
+  cancelPendingFilter() {
+    clearTimeout(this.filterTimer);
+    this.filterTimer = undefined;
+  }
+
+  private bindTextFilter(input: HTMLInputElement, update: () => void, type: () => FilterDataType) {
+    const remote = this.remoteSearch && Boolean(this.owner.options.paging);
+    const apply = () => {
+      this.cancelPendingFilter();
+      this.process.pageNumber = 0;
+      this.process.applyUserAction(type());
+    };
+    const queue = () => {
+      update();
+      this.process.pageNumber = 0;
+      if (remote) {
+        this.cancelPendingFilter();
+        this.filterTimer = setTimeout(apply, 300);
+      } else apply();
+    };
+    input.addEventListener("input", event => { if (!(event as InputEvent).isComposing) queue(); });
+    input.addEventListener("compositionend", queue);
+    if (remote) input.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      if (this.filterTimer !== undefined) apply();
+    });
+  }
+
+  private updateColumnFilter(name: string, value: string) {
+    const filters = typeof this.process.filter === "object" ? {...this.process.filter} : {};
+    if (value) filters[name] = value.toLowerCase();
+    else delete filters[name];
+    this.process.filter = filters;
+    this.updateFilterButton();
+  }
+
+  private populateFilterSelect(select: HTMLSelectElement, column: IGridColumnInfo) {
+    const label = this.filterMode === "header" ? this.label("allItems", "همه موارد") : this.label("all", "همه");
+    select.replaceChildren(new Option(label, ""));
+    this.filterValues(column).forEach(value => select.add(new Option(String(value.value), String(value.id))));
+    this.restoreFilterValue(select, column.name);
   }
 
   private restoreFilterValue(control: HTMLInputElement | HTMLSelectElement, name: string) {
@@ -508,16 +677,11 @@ export default class MaterialTemplate {
       }
       const select = element("select");
       select.setAttribute("aria-label", this.columnTitle(column));
-      select.append(new Option(this.label("allItems", "همه موارد"), ""));
-      const values = this.filterValues(column);
-      values.forEach(value => select.append(new Option(String(value.value), String(value.id))));
-      this.restoreFilterValue(select, column.name);
+      select.dataset.panelFilter = column.name;
+      this.populateFilterSelect(select, column);
       select.addEventListener("change", () => {
-        if (typeof this.process.filter !== "object") this.process.filter = {};
-        if (select.value) this.process.filter[column.name] = select.value.toLowerCase();
-        else delete this.process.filter[column.name];
+        this.updateColumnFilter(column.name, select.value);
         this.process.pageNumber = 0;
-        this.updateFilterButton();
         this.process.applyUserAction(this.headerFilters ? "text" : "select");
       });
       label.append(element("span", "", this.columnTitle(column)), select);
@@ -590,7 +754,8 @@ export default class MaterialTemplate {
     const focused = this.body.contains(document.activeElement) && (document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLSelectElement)
       ? document.activeElement : null;
     const focusKey = focused?.dataset.columnFilter;
-    const selection = focused instanceof HTMLInputElement && ["text", "search"].includes(focused.type) ? [focused.selectionStart, focused.selectionEnd] : null;
+    const selection = focused instanceof HTMLInputElement && ["text", "search"].includes(focused.type)
+      ? {value: focused.value, start: focused.selectionStart, end: focused.selectionEnd, direction: focused.selectionDirection} : null;
     const scrollLeft = this.body.querySelector(".table-wrap")?.scrollLeft || 0;
     this.closeMenus();
     this.rows = rows;
@@ -720,13 +885,16 @@ export default class MaterialTemplate {
       row._uiElement = null;
       body.append(row.uiElement);
     });
-    this.body.replaceChildren(wrapper);
+    this.content.replaceChildren(wrapper);
     if (view === "table") wrapper.scrollLeft = scrollLeft;
     if (focusKey) {
       const input = Array.from(this.body.querySelectorAll<HTMLInputElement | HTMLSelectElement>(".header-filter"))
         .find(input => input.dataset.columnFilter === focusKey);
+      if (input instanceof HTMLInputElement && selection && ["text", "search"].includes(input.type)) {
+        if (this.remoteSearch) input.value = selection.value;
+        input.setSelectionRange(selection.start, selection.end, selection.direction);
+      }
       input?.focus({preventScroll: true});
-      if (input instanceof HTMLInputElement && selection) input.setSelectionRange(selection[0], selection[1]);
     }
     if (!rows.length && this.owner.options.noData) {
       const empty = element("div", "empty-state");
@@ -741,6 +909,7 @@ export default class MaterialTemplate {
       wrapper.append(empty);
     }
     this.syncSelection();
+    this.positionLoading();
   }
 
   private createHeaderFilterField(column: IGridColumnInfo) {
@@ -766,30 +935,25 @@ export default class MaterialTemplate {
     const select = typed && column.filterData?.type === "select";
     const control = select ? element("select", "header-filter") : element("input", "header-filter");
     if (control instanceof HTMLSelectElement) {
-      control.append(new Option(this.label("all", "همه"), ""));
-      this.filterValues(column).forEach(value => control.append(new Option(String(value.value), String(value.id))));
+      this.populateFilterSelect(control, column);
     } else {
       control.type = typed && column.filterData?.inputType === "date" ? "date" : typed ? "search" : "text";
       if (typed && column.filterData?.inputType === "number") control.inputMode = "decimal";
       control.placeholder = typed ? this.label("columnSearch", "جستجو...") : this.columnTitle(column);
+      this.restoreFilterValue(control, column.name);
     }
     control.setAttribute("aria-label", this.columnTitle(column));
     if (inPanel) control.dataset.panelFilter = column.name;
     else control.dataset.columnFilter = column.name;
-    this.restoreFilterValue(control, column.name);
+    const update = () => this.updateColumnFilter(column.name, control.value);
     const apply = () => {
-      if (typeof this.process.filter !== "object") this.process.filter = {};
-      if (control.value) this.process.filter[column.name] = control.value.toLowerCase();
-      else delete this.process.filter[column.name];
+      update();
       this.process.pageNumber = 0;
-      this.updateFilterButton();
       this.process.applyUserAction("text");
     };
-    if (select) control.addEventListener("change", apply);
-    else {
-      control.addEventListener("input", event => {if (!(event as InputEvent).isComposing) apply();});
-      control.addEventListener("compositionend", apply);
-    }
+    if (control instanceof HTMLSelectElement) control.addEventListener("change", apply);
+    else if (control.type === "date") control.addEventListener("input", apply);
+    else this.bindTextFilter(control, update, () => "text");
     return control;
   }
 

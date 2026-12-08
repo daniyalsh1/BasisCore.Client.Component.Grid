@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
     const errors = [];
     page.on('pageerror',error=>errors.push(error.message));
     await page.goto((process.env.GRID_STUDIO_URL || 'http://localhost:18477/component/configuration/mobileDesign/template4.html'));
-    await page.locator('[data-engine=basiscore-component] tbody tr').first().waitFor();
+    await page.waitForFunction(() => typeof window.grid?.Grid === 'function');
 
     const result = await page.evaluate(() => {
       const check = (condition,message) => {if (!condition) throw new Error(message);};
@@ -122,6 +122,7 @@ const assert = require('node:assert/strict');
         const simple=create({...options,filter:'simple',presentation:{search:true},refresh:true});
         simple.events.length=0;
         const input=simple.host.querySelector('.search-field input');input.value='Beta';input.dispatchEvent(new Event('input'));
+        input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
         test(simple.events.at(-1).filter==='beta'&&simple.events.at(-1).pageNumber===1,'Server simple-search string payload');
         const snapshot=simple.grid.materialTemplate.captureState();simple.grid.materialTemplate.restoreState(snapshot);
         test(simple.events.at(-1).filter==='beta','Server search state restoration');
@@ -134,6 +135,7 @@ const assert = require('node:assert/strict');
         simple.dispose();
         const row=create(options);row.events.length=0;
         const filter=row.host.querySelector('[data-column-filter=name]');filter.value='Beta';filter.dispatchEvent(new Event('input'));
+        filter.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));
         test(row.events.at(-1).filter.name==='beta','Server/mixed column-filter object payload');
         const requests=row.events.length;row.grid.materialTemplate.updatePresentation({showHeaderFilters:false});
         test(row.events.length===requests,'Presentation-only changes never send requests');row.dispose();

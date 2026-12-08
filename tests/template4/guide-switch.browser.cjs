@@ -61,6 +61,30 @@ const cases = [
       }
     }
     // The actual studio JSON editor must preserve booleans/partial objects through validation and reload.
+    const panel = await browser.newPage();
+    await panel.addInitScript(() => history.replaceState({level:'corporate',levelId:2,moduleId:1,pageId:3}, ''));
+    await panel.route(url, route => route.fulfill({contentType:'text/html',body:fixture
+      .replace('var host=', `window.guideEntries = [];
+        const publish = $bc.setSource.bind($bc);
+        $bc.setSource = (id, data, ...rest) => {
+          if (id === 'basispanel.guide_catalog') window.guideEntries.push(...data);
+          return publish(id, data, ...rest);
+        };
+        var host=`)
+      .replace('<main>', '<main><button data-bp-panel-guide>Guides</button>')
+      .replace('</basis></div>', '</basis><basis core="component.grid.grid" run="atclient" datamembername="sample.rows" options="options"></basis></div>')}));
+    await panel.goto(url);
+    await panel.waitForFunction(() => window.guideEntries?.length === 2);
+    assert.equal(await panel.locator('[data-guide-start]').count(),0);
+    const entries = await panel.evaluate(() => window.guideEntries);
+    assert.notEqual(entries[0].guideId,entries[1].guideId);
+    assert.equal(entries[0].pageKey,'corporate:2:1:3');
+    await panel.evaluate(entry => $bc.setSource('basispanel.guide_open',{...entry,pageKey:'corporate:2:1:4'}),entries[0]);
+    assert.equal(await panel.locator('dialog.bc-guide').count(),0);
+    await panel.evaluate(entry => $bc.setSource('basispanel.guide_open',entry),entries[1]);
+    await panel.locator('dialog.bc-guide').waitFor();
+    assert.equal(await panel.locator('dialog.bc-guide').count(),1);
+    await panel.close();
     const studio=await browser.newPage({viewport:{width:1280,height:900}});
     const errors=[];
     studio.on('pageerror',error=>errors.push(error.message));

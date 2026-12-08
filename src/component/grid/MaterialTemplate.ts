@@ -48,6 +48,12 @@ export default class MaterialTemplate {
   private footer = element("div", "pagination");
   private resultCount = element("span");
   private pageLabel = element("span");
+  public guideConfig?: () => GridGuideConfig | null;
+
+  public openGuide(trigger?: HTMLElement) {
+    const config = this.guideConfig?.();
+    if (config) this.guide?.start(trigger, config);
+  }
   private pageNumbers = element("span", "page-numbers");
   private pageSize = element("select");
   private pagingControls = element("div");
@@ -229,18 +235,18 @@ export default class MaterialTemplate {
       };
       guidedColumns.forEach(({column, index}) => { targets[`column.${index}`] = () => this.guideColumnTarget(column); });
       this.guide = new GridGuide(container, initialGuideConfig, targets, options.culture.labels);
-      const help = element("button", "button button-outlined guide-start-button");
-      help.type = "button";
-      help.title = this.label("guide", "راهنما");
-      help.setAttribute("aria-label", help.title);
-      help.append(this.icon("helpIcon"), element("span", "guide-start-copy", ` ${help.title}`));
-      help.addEventListener("click", () => {
-        const config = makeGuideConfig();
-        if (config) this.guide?.start(help, config);
-      });
-      help.dataset.guideStart = "";
-      this.guideButton = help;
-      toolbar.append(help);
+      this.guideConfig = makeGuideConfig;
+      if (!document.body.hasAttribute("data-bc-bp-level") && !document.querySelector("[data-bp-panel-guide]")) {
+        const help = element("button", "button button-outlined guide-start-button");
+        help.type = "button";
+        help.title = this.label("guide", "راهنما");
+        help.setAttribute("aria-label", help.title);
+        help.append(this.icon("helpIcon"), element("span", "guide-start-copy", ` ${help.title}`));
+        help.addEventListener("click", () => this.openGuide(help));
+        help.dataset.guideStart = "";
+        this.guideButton = help;
+        toolbar.append(help);
+      }
     }
     this.createFooter();
     this.mobileSelectAll.type = "checkbox";

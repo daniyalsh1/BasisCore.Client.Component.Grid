@@ -6,16 +6,52 @@ import { SourceId } from "../basiscore/type-alias";
 import Grid from "./grid/Grid";
 import { IGridOptions } from "./grid/IOptions";
 
+declare const $bc: Pick<IUserDefineComponent, "setSource">;
+const GUIDE_OPEN = "basispanel.guide_open";
+const PAGE_MOUNTED = "bp:page-mounted";
+type GuideEntry = {guideId: string; pageKey: string; title: string; available: boolean};
+const pendingGuides = new Map<string, GuideEntry>();
+let guideSequence = 0;
+
+function publishGuide(entry: GuideEntry) {
+  // Source writes are not a queue; send grids mounted together in one update.
+  if (!pendingGuides.size) setTimeout(() => {
+    const rows = Array.from(pendingGuides.values());
+    pendingGuides.clear();
+    $bc.setSource("basispanel.guide_catalog", rows);
+  }, 0);
+  pendingGuides.set(entry.guideId, entry);
+}
+
 export default class BasisCoreGridComponent implements IComponentManager {
   readonly owner: IUserDefineComponent;
   private grid: Grid = null;
   private container: HTMLDivElement;
   private sourceId: SourceId = null;
   private resetSourceId: SourceId = null;
+  private guideEntry?: GuideEntry;
+  private guideId?: string;
+  private registerGuide = (event?: Event) => {
+    const config = this.grid?.materialTemplate?.guideConfig?.();
+    const page = event ? (event as CustomEvent).detail : history.state;
+    const levelId = page?.levelId ?? (page?.level === "corporate" ? page.corporateId :
+      page?.level === "business" ? page.businessId : undefined);
+    if (!config || !this.container.isConnected || this.guideEntry ||
+        !document.querySelector("[data-bp-panel-guide]") ||
+        !page?.level || levelId == null || page.moduleId == null || page.pageId == null) return;
+    const pageKey = [page.level, levelId, page.moduleId, page.pageId].join(":");
+    const guideId = this.guideId ?? (this.guideId = `grid:${config.id ?? "local"}:${++guideSequence}`);
+    this.guideEntry = {guideId, pageKey, title: config.title, available: true};
+    document.removeEventListener(PAGE_MOUNTED, this.registerGuide);
+    publishGuide(this.guideEntry);
+  };
 
   public get gridInstance(): Grid { return this.grid; }
 
   public disposeAsync(): void {
+    document.removeEventListener(PAGE_MOUNTED, this.registerGuide);
+    if (this.guideEntry) publishGuide({...this.guideEntry, available: false});
+    this.guideEntry = undefined;
     this.grid?.materialTemplate?.dispose();
   }
 
@@ -77,6 +113,11 @@ export default class BasisCoreGridComponent implements IComponentManager {
       refreshCallback,
       selectionChangeCallback
     );
+    if (this.grid.materialTemplate?.guideConfig) {
+      this.owner.addTrigger([GUIDE_OPEN]);
+      document.addEventListener(PAGE_MOUNTED, this.registerGuide);
+      this.registerGuide();
+    }
   }
 
   private async displayDataIfExistsAsync(): Promise<void> {
@@ -89,6 +130,14 @@ export default class BasisCoreGridComponent implements IComponentManager {
   }
 
   public async runAsync(source?: ISource): Promise<boolean> {
+    if (source?.id === GUIDE_OPEN) {
+      const selected = source.rows?.[0];
+      if (this.guideEntry && this.container.isConnected &&
+          selected?.guideId === this.guideEntry.guideId && selected.pageKey === this.guideEntry.pageKey) {
+        this.grid?.materialTemplate?.openGuide(document.querySelector<HTMLElement>("[data-bp-panel-guide]") ?? undefined);
+      }
+      return true;
+    }
     if (source?.id == this.resetSourceId) {
       this.disposeAsync();
       this.grid = null;

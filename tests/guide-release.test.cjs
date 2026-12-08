@@ -7,7 +7,7 @@ const pkg = JSON.parse(read('package.json'));
 const lock = JSON.parse(read('package-lock.json'));
 const manifest = JSON.parse(read('wwwroot/template4/manifest.json'));
 
-assert.equal(pkg.version, '1.6.0-rc.1');
+assert.equal(pkg.version, '1.6.0-rc.9');
 assert.equal(lock.version, pkg.version);
 assert.equal(lock.packages[''].version, pkg.version);
 assert.equal(manifest.version, pkg.version);

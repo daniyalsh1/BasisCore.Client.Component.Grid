@@ -1,10 +1,12 @@
 # BasisCore Grid
 
-## Template 4 + Guide: 1.6.0-rc.1
+## Template 4 + Guide: 1.6.0-rc.9
 
 This additive release candidate builds on Template 4 Core `1.5.0-rc.1`
 (`30e0aae`). It retains desktop/mobile, Persian/RTL, English/LTR and the native
 comparison studio, and adds opt-in guided tours for columns and HTML actions.
+For server-side text filtering, it preserves the active input across responses
+and debounces requests by 300 ms; Enter submits immediately.
 The Guide candidate is now on `master`, prepared on `basisfly/template4-guide`.
 Core is preserved separately on `basisfly/template4-core`. The original full snapshot remains untouched at
 `basisfly/template4-with-guide` (`ada5e1f`). See [release versions](docs/releases.md).

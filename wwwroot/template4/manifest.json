@@ -3,12 +3,12 @@
   "entry": "/component/configuration/mobileDesign/template4.html",
   "assets": [
     {
-      "path": "/assets/index-B8ZTtWSP.css",
-      "sha256": "6d330153cf251b9e0ff5e2e1d242c08c9ca7c07172dd98248ffc62548ddb427c"
+      "path": "/assets/index-BcC0lCbA.css",
+      "sha256": "7a6a5fd7eff4f32b5123d50eb60c98022678443037557ebe1d56a0607b26e632"
     },
     {
-      "path": "/assets/index-BEhwtrb-.js",
-      "sha256": "0af716ccba971b427303f95db54e01b2e0f3bd2fa5e3eb86e42bf90ec8c8e7ef"
+      "path": "/assets/index-DP_S7Ame.js",
+      "sha256": "76e607ca514354ece7d1a93057dee81339431b187ebe50c6d3921176aa0a9d16"
     },
     {
       "path": "/basiscore/basiscore.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "/basiscore-grid/basiscore.grid.js",
-      "sha256": "eaf63f38efa224e79481ef9fab3e3b64c15bcfd9831a1dffbd663ac80a73f3a0"
+      "sha256": "4a2137d1722c43e607176f50e4e4aa8e4f42ecca8f7d477aac6c9b8033954afd"
     },
     {
       "path": "/basisicon.ico",
@@ -33,6 +33,6 @@
   "componentBuild": "npm run build",
   "shellSource": "demo/template4/src",
   "shellBuild": "npm --prefix demo/template4 run build",
-  "version": "1.6.0-rc.1",
+  "version": "1.6.0-rc.9",
   "edition": "template4-guide"
 }

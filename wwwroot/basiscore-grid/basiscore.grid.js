@@ -1,4 +1,4 @@
-/*! BasisCore Grid 1.6.0-rc.1 | Template 4 + Guide (opt-in) */
+/*! BasisCore Grid 1.6.0-rc.9 | Template 4 + Guide (opt-in) */
 /******/ (() => { // webpackBootstrap
 /******/ 	// runtime can't be in strict mode because a global variable is assign and maybe created.
 /******/ 	var __webpack_modules__ = ({
@@ -1855,21 +1855,40 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.clr {
 
 
 var ___CSS_LOADER_URL_IMPORT_0___ = new URL(/* asset import */ __webpack_require__(872), __webpack_require__.b);
+var ___CSS_LOADER_URL_IMPORT_1___ = new URL(/* asset import */ __webpack_require__(303), __webpack_require__.b);
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 ___CSS_LOADER_EXPORT___.push([module.id, "@import url(https://basispanel.ir/asset/css/LineIcons.css);"]);
 var ___CSS_LOADER_URL_REPLACEMENT_0___ = _node_modules_css_loader_dist_runtime_getUrl_js__WEBPACK_IMPORTED_MODULE_2___default()(___CSS_LOADER_URL_IMPORT_0___);
+var ___CSS_LOADER_URL_REPLACEMENT_1___ = _node_modules_css_loader_dist_runtime_getUrl_js__WEBPACK_IMPORTED_MODULE_2___default()(___CSS_LOADER_URL_IMPORT_1___);
 // Module
 ___CSS_LOADER_EXPORT___.push([module.id, `@font-face{font-family:"LineIcons";src:url(${___CSS_LOADER_URL_REPLACEMENT_0___}) format("woff2");font-style:normal;font-weight:normal}
+
+/* Keep native refresh/source lifecycles visible without blocking ongoing filter input. */
+:where([data-bc-grid-template="template4"]) .grid-data-body{position:relative;min-width:0}
+:where([data-bc-grid-template="template4"]) .grid-data-content[aria-busy=true]{opacity:.4}
+:where([data-bc-grid-template="template4"]) .grid-loading-overlay{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;overflow:hidden;pointer-events:none}
+:where([data-bc-grid-template="template4"]) .grid-loading-overlay[hidden]{display:none}
+:where([data-bc-grid-template="template4"]) .grid-loading-content{display:flex;align-items:center;justify-content:center;max-width:100%;max-height:100%;overflow:hidden}
+:where([data-bc-grid-template="template4"]) .grid-loading-default{width:64px;height:64px;background:url(${___CSS_LOADER_URL_REPLACEMENT_1___}) center/contain no-repeat}
+:where([data-bc-grid-template="template4"]) .grid-loading-image{max-width:160px;max-height:96px;object-fit:contain}
+:where([data-bc-grid-template="template4"]) .grid-loading-message{font-size:12px;font-weight:600;color:var(--text)}
+:where([data-bc-grid-template="template4"]) .refresh-button[aria-busy=true]>.lni{animation:bc-grid-refresh-spin 1s linear infinite}
+:root[data-theme=dark] :where([data-bc-grid-template="template4"]) .grid-loading-default{filter:invert(1)}
+@keyframes bc-grid-refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  :where([data-bc-grid-template="template4"]) .refresh-button[aria-busy=true]>.lni{animation:none}
+  :where([data-bc-grid-template="template4"]) .grid-loading-default{background-image:none;height:0}
+}
 
 /* Opt out of legacy resets without changing the legacy stylesheets. */
 [data-bc-grid-template="template4"] { margin-bottom: 0; }
 [data-bc-grid-template="template4"] * { padding: revert; margin: revert; font-size: inherit; color: inherit; }
 :where([data-bc-grid-template="template4"]) {color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif} :where([data-bc-grid-template="template4"]) *,:where([data-bc-grid-template="template4"]) *::before,:where([data-bc-grid-template="template4"]) *::after{box-sizing:border-box} :where([data-bc-grid-template="template4"]) button,:where([data-bc-grid-template="template4"]) input,:where([data-bc-grid-template="template4"]) select{font:inherit} :where([data-bc-grid-template="template4"]) button{cursor:pointer} :where([data-bc-grid-template="template4"]) svg{display:block;vertical-align:middle} :where([data-bc-grid-template="template4"]){font-family:'Vazirmatn',Tahoma,sans-serif;color:#1a1b20;background:#f9f9ff;font-synthesis:none;--primary:#365f91;--on-primary:#fff;--primary-container:#d3e4ff;--on-primary-container:#001c39;--secondary-container:#d9e3f7;--surface:#f9f9ff;--surface-low:#f3f3fa;--surface-container:#ededf4;--surface-high:#e7e7ee;--surface-highest:#e1e2e9;--outline:#757780;--outline-variant:#c4c6d0;--text:#1a1b20;--muted:#45464f;--success:#28683e;--success-bg:#b5f1c7;--warning:#735b00;--warning-bg:#ffe08b;--error:#ba1a1a;--error-bg:#ffdad6;--info:#345e91;--info-bg:#d3e4ff}
 :root[data-theme=dark] :where([data-bc-grid-template="template4"]){color-scheme:dark;--primary:#a5c8ff;--on-primary:#07305c;--primary-container:#1d4776;--on-primary-container:#d3e4ff;--secondary-container:#3e485b;--surface:#111318;--surface-low:#1b1b20;--surface-container:#202127;--surface-high:#2a2b31;--surface-highest:#35363c;--outline:#8f9099;--outline-variant:#45464f;--text:#e3e2e9;--muted:#c5c6d0;--success:#99dba9;--success-bg:#1f5132;--warning:#e9c349;--warning-bg:#594900;--error:#ffb4ab;--error-bg:#690005;--info:#a5c8ff;--info-bg:#1d4776}:where([data-bc-grid-template="template4"]) .search-field,:where([data-bc-grid-template="template4"]) .pagination,:where([data-bc-grid-template="template4"]) .page-controls,:where([data-bc-grid-template="template4"]) .page-size,:where([data-bc-grid-template="template4"]) .list-item,:where([data-bc-grid-template="template4"]) .card-heading{display:flex;align-items:center}:where([data-bc-grid-template="template4"]) .icon-button{width:40px;height:40px;display:inline-grid;place-items:center;padding:0;border:0;border-radius:50%;background:transparent;transition:.2s}:where([data-bc-grid-template="template4"]) .icon-button:hover{background:var(--surface-high)}:where([data-bc-grid-template="template4"]) .icon-button:active{transform:scale(.94)}:where([data-bc-grid-template="template4"]) .icon-button.is-danger:hover{color:var(--error);background:var(--error-bg)}:where([data-bc-grid-template="template4"]) .button{min-height:40px;padding:0 15px;border:0;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;transition:.2s;white-space:nowrap}:where([data-bc-grid-template="template4"]) .button:active{transform:scale(.97)}
-:where([data-bc-grid-template="template4"]).preview-content{overflow:hidden}:where([data-bc-grid-template="template4"]) .preview-toolbar{display:flex;align-items:center;gap:8px;padding:14px 18px}:where([data-bc-grid-template="template4"]) .search-field{width:260px;height:39px;gap:8px;padding:0 11px;border:1px solid var(--outline-variant);border-radius:9px;background:var(--surface-low);color:var(--muted)}:where([data-bc-grid-template="template4"]) .search-field input{width:100%;border:0;outline:0;color:var(--text);background:transparent;font-size:11px}:where([data-bc-grid-template="template4"]) .search-field kbd{white-space:nowrap;padding:2px 5px;border:1px solid var(--outline-variant);border-radius:4px;color:var(--muted);font:10px monospace}:where([data-bc-grid-template="template4"]) .toolbar-spacer{flex:1}:where([data-bc-grid-template="template4"]) .preview-toolbar .button{min-height:36px}:where([data-bc-grid-template="template4"]) .selection-count{color:var(--primary);font-size:11px}:where([data-bc-grid-template="template4"]) .table-wrap{overflow-x:auto}:where([data-bc-grid-template="template4"]) .data-table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px;border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden}:where([data-bc-grid-template="template4"]) .data-table thead{background:var(--surface-low)}:where([data-bc-grid-template="template4"]) .data-table th{padding:13px 16px 12px;color:var(--text);font-size:11px;text-align:right;font-weight:700;letter-spacing:-.01em;background:var(--surface-low);border-bottom:1px solid var(--outline-variant);vertical-align:top}:where([data-bc-grid-template="template4"]) .data-table th:not(:last-child){border-left:1px solid color-mix(in srgb,var(--outline-variant) 58%,transparent)}:where([data-bc-grid-template="template4"]) .th-content{min-height:22px;display:flex;align-items:center;justify-content:space-between;gap:10px}:where([data-bc-grid-template="template4"]) .th-content>span{white-space:nowrap}:where([data-bc-grid-template="template4"]) .sort-button{width:24px;height:24px;display:inline-grid;place-items:center;padding:2px;border:0;border-radius:7px;color:var(--muted);background:transparent;transition:.2s}:where([data-bc-grid-template="template4"]) .sort-button:hover{color:var(--primary);background:var(--primary-container)}:where([data-bc-grid-template="template4"]) .data-table th select{height:34px;width:100%;margin-top:9px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:9px;color:var(--muted);background:var(--surface);font-size:10px;cursor:pointer;transition:.2s}:where([data-bc-grid-template="template4"]) .data-table th select:hover{border-color:var(--primary);background:var(--surface-container)}:where([data-bc-grid-template="template4"]) .data-table th select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #365f9126;outline:0}:where([data-bc-grid-template="template4"]) .data-table td{padding:15px 16px;border-bottom:1px solid var(--outline-variant);font-size:12px;white-space:nowrap}:where([data-bc-grid-template="template4"]) .data-table.comfortable td{padding-top:19px;padding-bottom:19px}:where([data-bc-grid-template="template4"]) .data-table tbody tr{transition:.15s}:where([data-bc-grid-template="template4"]) .data-table tbody tr:hover{background:color-mix(in srgb,var(--primary-container) 22%,var(--surface))}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row{background:color-mix(in srgb,var(--primary-container) 42%,var(--surface));box-shadow:inset -3px 0 0 var(--primary)}:where([data-bc-grid-template="template4"]) .check-cell{width:52px;text-align:center!important}:where([data-bc-grid-template="template4"]) .action-cell{width:72px;text-align:center!important}:where([data-bc-grid-template="template4"]) .data-table input[type=checkbox],:where([data-bc-grid-template="template4"]) .structured-list input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px}:where([data-bc-grid-template="template4"]) .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:700}:where([data-bc-grid-template="template4"]) .status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}:where([data-bc-grid-template="template4"]) .status-success{color:var(--success);background:var(--success-bg)}:where([data-bc-grid-template="template4"]) .status-warning{color:var(--warning);background:var(--warning-bg)}:where([data-bc-grid-template="template4"]) .status-neutral{color:var(--muted);background:var(--surface-container)}:where([data-bc-grid-template="template4"]) .status-info{color:var(--info);background:var(--info-bg)}:where([data-bc-grid-template="template4"]) .boolean-yes{color:var(--success)}:where([data-bc-grid-template="template4"]) .boolean-no{color:var(--muted)}:where([data-bc-grid-template="template4"]) .pagination{min-height:58px;padding:10px 18px;justify-content:space-between;color:var(--muted);font-size:11px}:where([data-bc-grid-template="template4"]) .page-size{gap:6px}:where([data-bc-grid-template="template4"]) .page-size select{border:1px solid var(--outline-variant);border-radius:7px;color:var(--text);background:var(--surface);padding:4px 6px}:where([data-bc-grid-template="template4"]) .page-controls{gap:10px}:where([data-bc-grid-template="template4"]) .page-controls .icon-button{width:30px;height:30px}:where([data-bc-grid-template="template4"]) .empty-state{display:flex;align-items:center;flex-direction:column;gap:6px;padding:48px;color:var(--muted)}:where([data-bc-grid-template="template4"]) .empty-state strong{color:var(--text);font-size:14px}:where([data-bc-grid-template="template4"]) .empty-state span{font-size:11px}
+:where([data-bc-grid-template="template4"]).preview-content{overflow:hidden}:where([data-bc-grid-template="template4"]) .preview-toolbar{display:flex;align-items:center;gap:8px;padding:14px 18px}:where([data-bc-grid-template="template4"]) .search-field{width:260px;height:39px;gap:8px;padding:0 11px;border:1px solid var(--outline-variant);border-radius:9px;background:var(--surface-low);color:var(--muted)}:where([data-bc-grid-template="template4"]) .search-field input{width:100%;border:0;outline:0;color:var(--text);background:transparent;font-size:11px}:where([data-bc-grid-template="template4"]) .search-field kbd{white-space:nowrap;padding:2px 5px;border:1px solid var(--outline-variant);border-radius:4px;color:var(--muted);font:10px monospace}:where([data-bc-grid-template="template4"]) .toolbar-spacer{flex:1}:where([data-bc-grid-template="template4"]) .preview-toolbar .button{min-height:36px}:where([data-bc-grid-template="template4"]) .selection-count{color:var(--primary);font-size:11px}:where([data-bc-grid-template="template4"]) .table-wrap{overflow-x:auto}:where([data-bc-grid-template="template4"]) .data-table{width:100%;border-collapse:separate;border-spacing:0;min-width:850px;border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden}:where([data-bc-grid-template="template4"]) .data-table thead{background:var(--surface-low)}:where([data-bc-grid-template="template4"]) .data-table th{padding:13px 16px 12px;color:var(--text);font-size:11px;text-align:right;font-weight:700;letter-spacing:-.01em;background:var(--surface-low);border-bottom:1px solid var(--outline-variant);vertical-align:top}:where([data-bc-grid-template="template4"]) .data-table th:not(:last-child){border-left:1px solid color-mix(in srgb,var(--outline-variant) 58%,transparent)}:where([data-bc-grid-template="template4"]) .th-content{min-height:22px;display:flex;align-items:center;justify-content:space-between;gap:10px}:where([data-bc-grid-template="template4"]) .th-content>span{white-space:nowrap}:where([data-bc-grid-template="template4"]) .sort-button{width:24px;height:24px;display:inline-grid;place-items:center;padding:2px;border:0;border-radius:7px;color:var(--muted);background:transparent;transition:.2s}:where([data-bc-grid-template="template4"]) .sort-button:hover{color:var(--primary);background:var(--primary-container)}:where([data-bc-grid-template="template4"]) .data-table th select{height:34px;width:100%;margin-top:9px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:9px;color:var(--muted);background:var(--surface);font-size:10px;cursor:pointer;transition:.2s}:where([data-bc-grid-template="template4"]) .data-table th select:hover{border-color:var(--primary);background:var(--surface-container)}:where([data-bc-grid-template="template4"]) .data-table th select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #365f9126;outline:0}:where([data-bc-grid-template="template4"]) .data-table td{padding:15px 16px;border-bottom:1px solid var(--outline-variant);font-size:12px;white-space:nowrap}:where([data-bc-grid-template="template4"]) .data-table.comfortable td{padding-top:19px;padding-bottom:19px}:where([data-bc-grid-template="template4"]) .data-table tbody tr{transition:.15s}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row{box-shadow:inset -3px 0 0 var(--primary)}:where([data-bc-grid-template="template4"]) .check-cell{width:52px;text-align:center!important}:where([data-bc-grid-template="template4"]) .action-cell{width:72px;text-align:center!important}:where([data-bc-grid-template="template4"]) .data-table input[type=checkbox],:where([data-bc-grid-template="template4"]) .structured-list input[type=checkbox]{accent-color:var(--primary);width:16px;height:16px}:where([data-bc-grid-template="template4"]) .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;font-size:10px;font-weight:700}:where([data-bc-grid-template="template4"]) .status-dot{width:6px;height:6px;border-radius:50%;background:currentColor}:where([data-bc-grid-template="template4"]) .status-success{color:var(--success);background:var(--success-bg)}:where([data-bc-grid-template="template4"]) .status-warning{color:var(--warning);background:var(--warning-bg)}:where([data-bc-grid-template="template4"]) .status-neutral{color:var(--muted);background:var(--surface-container)}:where([data-bc-grid-template="template4"]) .status-info{color:var(--info);background:var(--info-bg)}:where([data-bc-grid-template="template4"]) .boolean-yes{color:var(--success)}:where([data-bc-grid-template="template4"]) .boolean-no{color:var(--muted)}:where([data-bc-grid-template="template4"]) .pagination{min-height:58px;padding:10px 18px;justify-content:space-between;color:var(--muted);font-size:11px}:where([data-bc-grid-template="template4"]) .page-size{gap:6px}:where([data-bc-grid-template="template4"]) .page-size select{border:1px solid var(--outline-variant);border-radius:7px;color:var(--text);background:var(--surface);padding:4px 6px}:where([data-bc-grid-template="template4"]) .page-controls{gap:10px}:where([data-bc-grid-template="template4"]) .page-controls .icon-button{width:30px;height:30px}:where([data-bc-grid-template="template4"]) .empty-state{display:flex;align-items:center;flex-direction:column;gap:6px;padding:48px;color:var(--muted)}:where([data-bc-grid-template="template4"]) .empty-state strong{color:var(--text);font-size:14px}:where([data-bc-grid-template="template4"]) .empty-state span{font-size:11px}
 :where([data-bc-grid-template="template4"]) .card-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:2px 18px 18px}:where([data-bc-grid-template="template4"]) .data-card{border:1px solid var(--outline-variant);border-radius:16px;overflow:hidden;background:var(--surface-low);transition:.2s}:where([data-bc-grid-template="template4"]) .data-card:hover{border-color:var(--primary);transform:translateY(-2px)}:where([data-bc-grid-template="template4"]) .card-image{height:105px;display:grid;place-items:center;background:var(--primary-container)}:where([data-bc-grid-template="template4"]) .card-body{padding:14px}:where([data-bc-grid-template="template4"]) .card-heading{align-items:flex-start;gap:8px}:where([data-bc-grid-template="template4"]) .card-heading>div{min-width:0;flex:1}:where([data-bc-grid-template="template4"]) .card-heading h3{margin:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where([data-bc-grid-template="template4"]) .card-heading p{margin:3px 0 11px;color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}:where([data-bc-grid-template="template4"]) .card-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--outline-variant)}:where([data-bc-grid-template="template4"]) .card-meta span,:where([data-bc-grid-template="template4"]) .card-meta strong{display:block}:where([data-bc-grid-template="template4"]) .card-meta span{color:var(--muted);font-size:9px}:where([data-bc-grid-template="template4"]) .card-meta strong{font-size:11px;margin-top:3px}:where([data-bc-grid-template="template4"]) .avatar-fallback{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--on-primary-container);background:var(--primary-container);font-weight:700}:where([data-bc-grid-template="template4"]) .thumbnail{width:34px;height:34px;object-fit:cover;border-radius:9px}:where([data-bc-grid-template="template4"]) .structured-list{padding:0 18px 18px}:where([data-bc-grid-template="template4"]) .list-item{min-height:68px;gap:13px;padding:10px 8px;border-bottom:1px solid var(--outline-variant)}:where([data-bc-grid-template="template4"]) .structured-list.comfortable .list-item{min-height:82px}:where([data-bc-grid-template="template4"]) .list-index{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:var(--primary);background:var(--primary-container);font-size:11px}:where([data-bc-grid-template="template4"]) .list-copy{min-width:0;flex:1}:where([data-bc-grid-template="template4"]) .list-copy strong,:where([data-bc-grid-template="template4"]) .list-copy span{display:block}:where([data-bc-grid-template="template4"]) .list-copy strong{font-size:13px}:where([data-bc-grid-template="template4"]) .list-copy span{color:var(--muted);font-size:11px;direction:ltr;text-align:right;margin-top:3px}:where([data-bc-grid-template="template4"]) .list-trailing{display:flex;align-items:center;gap:10px}:where([data-bc-grid-template="template4"]) .comparison-grid .preview-content{overflow:auto}:where([data-bc-grid-template="template4"]) .comparison-grid .data-table{min-width:580px}:where([data-bc-grid-template="template4"]) .comparison-grid .pagination{min-width:580px}
 @media(max-width:1100px){:where([data-bc-grid-template="template4"]) .card-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){:where([data-bc-grid-template="template4"]) .dataset-actions-end .button{flex:1}:where([data-bc-grid-template="template4"]) .preview-toolbar{flex-wrap:wrap}:where([data-bc-grid-template="template4"]) .search-field{width:100%}:where([data-bc-grid-template="template4"]) .toolbar-spacer{display:none}:where([data-bc-grid-template="template4"]) .preview-toolbar .button{margin-right:auto}:where([data-bc-grid-template="template4"]) .card-grid{grid-template-columns:repeat(2,1fr);padding-left:10px;padding-right:10px}:where([data-bc-grid-template="template4"]) .structured-list{padding-left:10px;padding-right:10px}}@media(max-width:460px){:where([data-bc-grid-template="template4"]) .card-grid{grid-template-columns:1fr}:where([data-bc-grid-template="template4"]) .comparison-grid .search-field{width:100%}}
-:where([data-bc-grid-template="template4"]) .filter-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:14px 22px;border:0;border-top:1px solid var(--outline-variant);border-bottom:1px solid var(--outline-variant);background:var(--surface)}:where([data-bc-grid-template="template4"]) .filter-panel label{min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--outline-variant);border-radius:22px;background:var(--surface);transition:.2s}:where([data-bc-grid-template="template4"]) .filter-panel label:hover{border-color:var(--primary);background:var(--surface-low)}:where([data-bc-grid-template="template4"]) .filter-panel label span{font-size:11px;color:var(--text);font-weight:700;white-space:nowrap}:where([data-bc-grid-template="template4"]) .filter-panel label span:after{content:'⌄';margin-right:8px;color:var(--muted);font-size:14px}:where([data-bc-grid-template="template4"]) .filter-panel select{height:30px;min-width:62px;padding:0 5px;border:0;color:var(--primary);background:transparent;font-size:11px;font-weight:700;outline:0;cursor:pointer}:where([data-bc-grid-template="template4"]) .filter-panel select:focus{box-shadow:none}:where([data-bc-grid-template="template4"]) .clear-filters{height:42px;margin-right:auto;padding:0 15px;border:0;border-radius:13px;color:var(--muted);background:var(--surface-container);font-size:11px;font-weight:700;transition:.2s}:where([data-bc-grid-template="template4"]) .clear-filters:hover{color:var(--error);background:var(--error-bg)}:where([data-bc-grid-template="template4"]) .search-field{height:44px;width:min(390px,42vw);border-radius:13px;background:var(--surface-low);border-color:transparent}:where([data-bc-grid-template="template4"]) .search-field:focus-within{border-color:var(--primary);background:var(--surface)}:where([data-bc-grid-template="template4"]) .preview-toolbar{padding:14px 24px;min-height:68px;background:var(--surface)}:where([data-bc-grid-template="template4"]) .preview-toolbar .button{height:42px;border-radius:13px}:where([data-bc-grid-template="template4"]) .preview-toolbar>.icon-button{border:1px solid var(--outline-variant);border-radius:13px}:where([data-bc-grid-template="template4"]) .data-table{border:1px solid var(--outline-variant);border-radius:16px;background:var(--surface)}:where([data-bc-grid-template="template4"]) .data-table thead{background:#f1f5fb}:where([data-bc-grid-template="template4"]) .data-table th{height:54px;padding:0 16px;color:#26364f;background:#f1f5fb;border-bottom:1px solid var(--outline-variant);vertical-align:middle}:where([data-bc-grid-template="template4"]) .data-table th:not(:last-child){border-left:0}:where([data-bc-grid-template="template4"]) .data-table th:first-child{border-top-right-radius:15px}:where([data-bc-grid-template="template4"]) .data-table th:last-child{border-top-left-radius:15px}:where([data-bc-grid-template="template4"]) .th-content{min-height:0}:where([data-bc-grid-template="template4"]) .sort-button{width:22px;height:22px;color:#91a0b7}:where([data-bc-grid-template="template4"]) .data-table td{height:58px;padding:0 16px;background:var(--surface);border-bottom:1px solid #e6eaf1;color:#35445b}:where([data-bc-grid-template="template4"]) .data-table tr:last-child td{border-bottom:0}:where([data-bc-grid-template="template4"]) .data-table tbody tr:hover{background:#eef6ff}:where([data-bc-grid-template="template4"]) .data-table tbody tr:hover td{background:#eef6ff}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row td{background:#e2f0ff}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row{box-shadow:inset -3px 0 0 #1769df}:where([data-bc-grid-template="template4"]) .data-table .status-pill{padding:6px 12px;border-radius:16px}:where([data-bc-grid-template="template4"]) .data-table .action-cell .icon-button{width:34px;height:34px;background:#f1f5fb}:where([data-bc-grid-template="template4"]) .data-table .action-cell .icon-button:hover{background:var(--primary-container)}
+:where([data-bc-grid-template="template4"]) .filter-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:14px 22px;border:0;border-top:1px solid var(--outline-variant);border-bottom:1px solid var(--outline-variant);background:var(--surface)}:where([data-bc-grid-template="template4"]) .filter-panel label{min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border:1px solid var(--outline-variant);border-radius:22px;background:var(--surface);transition:.2s}:where([data-bc-grid-template="template4"]) .filter-panel label:hover{border-color:var(--primary);background:var(--surface-low)}:where([data-bc-grid-template="template4"]) .filter-panel label span{font-size:11px;color:var(--text);font-weight:700;white-space:nowrap}:where([data-bc-grid-template="template4"]) .filter-panel label span:after{content:'⌄';margin-right:8px;color:var(--muted);font-size:14px}:where([data-bc-grid-template="template4"]) .filter-panel select{height:30px;min-width:62px;padding:0 5px;border:0;color:var(--primary);background:transparent;font-size:11px;font-weight:700;outline:0;cursor:pointer}:where([data-bc-grid-template="template4"]) .filter-panel select:focus{box-shadow:none}:where([data-bc-grid-template="template4"]) .clear-filters{height:42px;margin-right:auto;padding:0 15px;border:0;border-radius:13px;color:var(--muted);background:var(--surface-container);font-size:11px;font-weight:700;transition:.2s}:where([data-bc-grid-template="template4"]) .clear-filters:hover{color:var(--error);background:var(--error-bg)}:where([data-bc-grid-template="template4"]) .search-field{height:44px;width:min(390px,42vw);border-radius:13px;background:var(--surface-low);border-color:transparent}:where([data-bc-grid-template="template4"]) .search-field:focus-within{border-color:var(--primary);background:var(--surface)}:where([data-bc-grid-template="template4"]) .preview-toolbar{padding:14px 24px;min-height:68px;background:var(--surface)}:where([data-bc-grid-template="template4"]) .preview-toolbar .button{height:42px;border-radius:13px}:where([data-bc-grid-template="template4"]) .preview-toolbar>.icon-button{border:1px solid var(--outline-variant);border-radius:13px}:where([data-bc-grid-template="template4"]) .data-table{border:1px solid var(--outline-variant);border-radius:16px;background:var(--surface)}:where([data-bc-grid-template="template4"]) .data-table thead{background:#f1f5fb}:where([data-bc-grid-template="template4"]) .data-table th{height:54px;padding:0 16px;color:#26364f;background:#f1f5fb;border-bottom:1px solid var(--outline-variant);vertical-align:middle}:where([data-bc-grid-template="template4"]) .data-table th:not(:last-child){border-left:0}:where([data-bc-grid-template="template4"]) .data-table th:first-child{border-top-right-radius:15px}:where([data-bc-grid-template="template4"]) .data-table th:last-child{border-top-left-radius:15px}:where([data-bc-grid-template="template4"]) .th-content{min-height:0}:where([data-bc-grid-template="template4"]) .sort-button{width:22px;height:22px;color:#91a0b7}:where([data-bc-grid-template="template4"]) .data-table td{height:58px;padding:0 16px;background:var(--surface);border-bottom:1px solid #e6eaf1;color:#35445b}:where([data-bc-grid-template="template4"]) .data-table tr:last-child td{border-bottom:0}:where([data-bc-grid-template="template4"]) .data-table tbody tr:hover td{background:#eef6ff}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row td{background:#e2f0ff}:where([data-bc-grid-template="template4"]) .data-table tbody tr.selected-row{box-shadow:inset -3px 0 0 #1769df}:where([data-bc-grid-template="template4"]) .data-table .status-pill{padding:6px 12px;border-radius:16px}:where([data-bc-grid-template="template4"]) .data-table .action-cell .icon-button{width:34px;height:34px;background:#f1f5fb}:where([data-bc-grid-template="template4"]) .data-table .action-cell .icon-button:hover{background:var(--primary-container)}
 @media(max-width:760px){:where([data-bc-grid-template="template4"]) .filter-panel{padding:12px 16px}:where([data-bc-grid-template="template4"]) .filter-panel label{flex:1}:where([data-bc-grid-template="template4"]) .clear-filters{margin-right:0}:where([data-bc-grid-template="template4"]) .preview-toolbar{padding-left:16px;padding-right:16px}:where([data-bc-grid-template="template4"]) .search-field{width:100%}}
 
 /* Shared reading states for the BasisCore template. */
@@ -2009,6 +2028,8 @@ ___CSS_LOADER_EXPORT___.push([module.id, `@font-face{font-family:"LineIcons";src
 :where([data-bc-grid-template="template4"]).preview-content[data-bc-grid-direction=ltr] .data-table th:last-child{border-start-start-radius:0}
 :where([data-bc-grid-template="template4"]).preview-content .data-table td[data-bc-data]{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
 :where([data-bc-grid-template="template4"]).preview-content .data-table.compact td{height:38px;padding-block:5px;font-size:12px}
+/* Override BasisPanel themes that paint the legacy row marker with !important. */
+:where([data-bc-grid-template="template4"]).preview-content[data-view=table] .data-table>tbody>tr[data-sys-tr]{background-color:transparent!important}
 :where([data-bc-grid-template="template4"]).preview-content .data-table tbody tr:nth-child(even) td{background:var(--list-stripe)}
 :where([data-bc-grid-template="template4"]).preview-content .data-table tbody tr:hover td{background:var(--row-hover)}
 :where([data-bc-grid-template="template4"]).preview-content .data-table tbody tr.selected-row td{background:var(--row-selected);border-radius:0}
@@ -2083,6 +2104,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `@font-face{font-family:"LineIcons";src
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile][data-bc-grid-direction=ltr] .quick-filter .status-pill{gap:3px;overflow-wrap:normal}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile][data-bc-grid-direction=ltr] .quick-filter-count{min-width:18px;padding-inline:3px}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar{display:flex;flex-wrap:wrap;padding:0 12px 12px;gap:8px;min-height:0}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile]>.list-filter-bar[hidden]:first-child+.preview-toolbar{padding-block-start:12px}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .search-field{order:0;flex:1 1 0;height:44px;width:auto;min-width:0;border-radius:9px}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .search-field input{min-width:0;font-size:16px}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .search-field input::placeholder{font-size:12px;color:var(--mobile-muted)}
@@ -2119,6 +2141,13 @@ ___CSS_LOADER_EXPORT___.push([module.id, `@font-face{font-family:"LineIcons";src
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-actions{display:flex;align-items:center;min-width:0;max-width:100%}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-actions>[data-bc-data]{min-width:0;max-width:100%;overflow-wrap:anywhere}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-actions .icon-button,:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-actions .iconsOperations>.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:44px;min-height:44px;padding:0;border:1px solid var(--list-outline);border-radius:8px;background:var(--surface);color:var(--mobile-muted);cursor:pointer}
+/* Legacy panel menu rules only match table cells, not mobile cards. */
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions) .iconsOperations{position:relative}
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions .iconsOperations)>.iconsDetail{box-sizing:border-box;width:max-content;min-width:min(120px,calc(100vw - 16px));padding:4px;border:1px solid var(--list-outline);border-radius:8px;background:var(--surface);color:var(--text);box-shadow:0 4px 14px rgb(0 0 0 / .12)}
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions) .iconsOperations>.iconsDetail:not([popover]){display:none;position:absolute;inset-block-start:calc(100% + 4px);inset-inline-end:0;z-index:4;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto}
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions) .iconsOperations.show>.iconsDetail:not([popover]){display:block}
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions .iconsOperations>.iconsDetail)>.iconItem:not(:where([hidden],.unvisible)){display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;box-sizing:border-box;min-height:44px;padding:6px 8px;white-space:normal;overflow-wrap:anywhere}
+:where([data-bc-grid-template="template4"].preview-content[data-view=mobile] .mobile-row-actions .iconsOperations>.iconsDetail>.iconItem)>svg{flex:none;width:16px;height:16px}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-fields{grid-template-columns:minmax(0,1fr);gap:0;margin:0;padding:0 14px;border:0}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-fields>div{display:block;min-width:0;padding:9px 0;border-bottom:1px solid var(--mobile-divider);font-size:14px;line-height:1.6}
 :where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .mobile-row-fields>div:last-child{border-bottom:0}
@@ -2166,6 +2195,14 @@ ___CSS_LOADER_EXPORT___.push([module.id, `@font-face{font-family:"LineIcons";src
 :where([data-bc-grid-template="template4"]).preview-content .selection-summary .clear-selection:focus-visible{outline:2px solid var(--selection-accent);outline-offset:2px}
 :where([data-bc-grid-template="template4"]).preview-content .preview-toolbar :is(.refresh-button,.export-button){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 12px;border:1px solid var(--list-outline);border-radius:10px;background:var(--surface);color:var(--text);font-size:12px;font-weight:600}
 :where([data-bc-grid-template="template4"]).preview-content .preview-toolbar .export-button{background:var(--row-selected);color:var(--selection-ink)}
+:where([data-bc-grid-template="template4"]).preview-content .preview-toolbar>.grid-toolbar-action{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;height:auto;min-height:44px;padding:8px 12px;white-space:normal;overflow-wrap:anywhere;text-align:start;font:inherit;font-size:12px}
+:where([data-bc-grid-template="template4"] .preview-toolbar) .grid-toolbar-action-icon{width:16px;height:16px;flex:none;font-size:16px;object-fit:contain}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action)>:is(.search-field,.grid-exports){grid-column:1/-1;order:0}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action)>:is(.button,.icon-button,[data-bc-refresh-container]){min-width:0;order:0}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action)>[data-bc-refresh-container]{display:flex;align-items:stretch}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action) :is(.grid-toolbar-action,.advanced-filter-button,.refresh-button,.guide-start-button,.icon-button){box-sizing:border-box;width:100%;height:auto;min-width:0;min-height:44px;margin:0;padding-inline:6px;justify-content:center;gap:4px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
+:where([data-bc-grid-template="template4"]).preview-content[data-view=mobile] .preview-toolbar:has(>.grid-toolbar-action) :is(.grid-toolbar-action,.advanced-filter-button,.refresh-button)>.lni{flex-shrink:0}
 :where([data-bc-grid-template="template4"]).preview-content .preview-toolbar button:disabled{opacity:.5;cursor:not-allowed}
 :where([data-bc-grid-template="template4"]).preview-content .grid-exports,:where([data-bc-grid-template="template4"]).preview-content .grid-export{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
 :where([data-bc-grid-template="template4"]).preview-content .export-status{color:var(--error);font-size:12px;overflow-wrap:anywhere}
@@ -2759,6 +2796,17 @@ var grid = _component_BasisCoreGridComponent__WEBPACK_IMPORTED_MODULE_0__/* ["de
 /* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var _grid_Grid__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(797);
+var __assign = (undefined && undefined.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
 var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -2796,11 +2844,42 @@ var __generator = (undefined && undefined.__generator) || function (thisArg, bod
     }
 };
 
+var GUIDE_OPEN = "basispanel.guide_open";
+var PAGE_MOUNTED = "bp:page-mounted";
+var pendingGuides = new Map();
+var guideSequence = 0;
+function publishGuide(entry) {
+    // Source writes are not a queue; send grids mounted together in one update.
+    if (!pendingGuides.size)
+        setTimeout(function () {
+            var rows = Array.from(pendingGuides.values());
+            pendingGuides.clear();
+            $bc.setSource("basispanel.guide_catalog", rows);
+        }, 0);
+    pendingGuides.set(entry.guideId, entry);
+}
 var BasisCoreGridComponent = /** @class */ (function () {
     function BasisCoreGridComponent(owner) {
+        var _this = this;
         this.grid = null;
         this.sourceId = null;
         this.resetSourceId = null;
+        this.registerGuide = function (event) {
+            var _a, _b, _c, _d, _e, _f;
+            var config = (_c = (_b = (_a = _this.grid) === null || _a === void 0 ? void 0 : _a.materialTemplate) === null || _b === void 0 ? void 0 : _b.guideConfig) === null || _c === void 0 ? void 0 : _c.call(_b);
+            var page = event ? event.detail : history.state;
+            var levelId = (_d = page === null || page === void 0 ? void 0 : page.levelId) !== null && _d !== void 0 ? _d : ((page === null || page === void 0 ? void 0 : page.level) === "corporate" ? page.corporateId :
+                (page === null || page === void 0 ? void 0 : page.level) === "business" ? page.businessId : undefined);
+            if (!config || !_this.container.isConnected || _this.guideEntry ||
+                !document.querySelector("[data-bp-panel-guide]") ||
+                !(page === null || page === void 0 ? void 0 : page.level) || levelId == null || page.moduleId == null || page.pageId == null)
+                return;
+            var pageKey = [page.level, levelId, page.moduleId, page.pageId].join(":");
+            var guideId = (_e = _this.guideId) !== null && _e !== void 0 ? _e : (_this.guideId = "grid:".concat((_f = config.id) !== null && _f !== void 0 ? _f : "local", ":").concat(++guideSequence));
+            _this.guideEntry = { guideId: guideId, pageKey: pageKey, title: config.title, available: true };
+            document.removeEventListener(PAGE_MOUNTED, _this.registerGuide);
+            publishGuide(_this.guideEntry);
+        };
         this.owner = owner;
     }
     Object.defineProperty(BasisCoreGridComponent.prototype, "gridInstance", {
@@ -2810,6 +2889,10 @@ var BasisCoreGridComponent = /** @class */ (function () {
     });
     BasisCoreGridComponent.prototype.disposeAsync = function () {
         var _a, _b;
+        document.removeEventListener(PAGE_MOUNTED, this.registerGuide);
+        if (this.guideEntry)
+            publishGuide(__assign(__assign({}, this.guideEntry), { available: false }));
+        this.guideEntry = undefined;
         (_b = (_a = this.grid) === null || _a === void 0 ? void 0 : _a.materialTemplate) === null || _b === void 0 ? void 0 : _b.dispose();
     };
     BasisCoreGridComponent.prototype.initializeAsync = function () {
@@ -2840,26 +2923,27 @@ var BasisCoreGridComponent = /** @class */ (function () {
         });
     };
     BasisCoreGridComponent.prototype.initGridAsync = function () {
+        var _a;
         return __awaiter(this, void 0, void 0, function () {
             var optionName, optionUrl, option, refreshCallback, selectionChangeCallback;
             var _this = this;
-            return __generator(this, function (_a) {
-                switch (_a.label) {
+            return __generator(this, function (_b) {
+                switch (_b.label) {
                     case 0: return [4 /*yield*/, this.owner.getAttributeValueAsync("options")];
                     case 1:
-                        optionName = _a.sent();
+                        optionName = _b.sent();
                         return [4 /*yield*/, this.owner.getAttributeValueAsync("optionsUrl")];
                     case 2:
-                        optionUrl = _a.sent();
+                        optionUrl = _b.sent();
                         option = null;
                         if (!optionUrl) return [3 /*break*/, 4];
                         return [4 /*yield*/, this.owner.getLibAsync(optionName, optionUrl)];
                     case 3:
-                        option = _a.sent();
+                        option = _b.sent();
                         return [3 /*break*/, 5];
                     case 4:
                         option = optionName ? eval(optionName) : null;
-                        _a.label = 5;
+                        _b.label = 5;
                     case 5:
                         refreshCallback = function (data) {
                             if (option.refreshSourceId) {
@@ -2879,6 +2963,11 @@ var BasisCoreGridComponent = /** @class */ (function () {
                         };
                         this.container.innerHTML = "";
                         this.grid = new _grid_Grid__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A(this.container, option, refreshCallback, selectionChangeCallback);
+                        if ((_a = this.grid.materialTemplate) === null || _a === void 0 ? void 0 : _a.guideConfig) {
+                            this.owner.addTrigger([GUIDE_OPEN]);
+                            document.addEventListener(PAGE_MOUNTED, this.registerGuide);
+                            this.registerGuide();
+                        }
                         return [2 /*return*/];
                 }
             });
@@ -2903,23 +2992,33 @@ var BasisCoreGridComponent = /** @class */ (function () {
         });
     };
     BasisCoreGridComponent.prototype.runAsync = function (source) {
+        var _a, _b, _c, _d;
         return __awaiter(this, void 0, void 0, function () {
-            return __generator(this, function (_a) {
-                switch (_a.label) {
+            var selected;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
                     case 0:
+                        if ((source === null || source === void 0 ? void 0 : source.id) === GUIDE_OPEN) {
+                            selected = (_a = source.rows) === null || _a === void 0 ? void 0 : _a[0];
+                            if (this.guideEntry && this.container.isConnected &&
+                                (selected === null || selected === void 0 ? void 0 : selected.guideId) === this.guideEntry.guideId && selected.pageKey === this.guideEntry.pageKey) {
+                                (_c = (_b = this.grid) === null || _b === void 0 ? void 0 : _b.materialTemplate) === null || _c === void 0 ? void 0 : _c.openGuide((_d = document.querySelector("[data-bp-panel-guide]")) !== null && _d !== void 0 ? _d : undefined);
+                            }
+                            return [2 /*return*/, true];
+                        }
                         if (!((source === null || source === void 0 ? void 0 : source.id) == this.resetSourceId)) return [3 /*break*/, 2];
                         this.disposeAsync();
                         this.grid = null;
                         return [4 /*yield*/, this.displayDataIfExistsAsync()];
                     case 1:
-                        _a.sent();
+                        _e.sent();
                         return [3 /*break*/, 7];
                     case 2:
                         if (!(this.grid == null)) return [3 /*break*/, 4];
                         return [4 /*yield*/, this.initGridAsync()];
                     case 3:
-                        _a.sent();
-                        _a.label = 4;
+                        _e.sent();
+                        _e.label = 4;
                     case 4:
                         if (!((source === null || source === void 0 ? void 0 : source.id) === this.sourceId)) return [3 /*break*/, 5];
                         this.grid.setSource(source.rows, source.extra);
@@ -2929,8 +3028,8 @@ var BasisCoreGridComponent = /** @class */ (function () {
                             (this.owner.triggers && this.owner.triggers.indexOf(source.id) >= 0))) return [3 /*break*/, 7];
                         return [4 /*yield*/, this.displayDataIfExistsAsync()];
                     case 6:
-                        _a.sent();
-                        _a.label = 7;
+                        _e.sent();
+                        _e.label = 7;
                     case 7: return [2 /*return*/, true];
                 }
             });
@@ -4721,7 +4820,7 @@ var Grid = /** @class */ (function () {
     };
     Grid.prototype.showUIProgress = function () {
         if (this.materialTemplate)
-            return;
+            return this.materialTemplate.setLoading(true);
         if (this.options.loader) {
             switch (typeof this.options.loader) {
                 case "function": {
@@ -4741,7 +4840,7 @@ var Grid = /** @class */ (function () {
     };
     Grid.prototype.hideUIProgress = function () {
         if (this.materialTemplate)
-            return;
+            return this.materialTemplate.setLoading(false);
         if (this.options.loader) {
             switch (typeof this.options.loader) {
                 case "function": {
@@ -4760,22 +4859,29 @@ var Grid = /** @class */ (function () {
         }
     };
     Grid.prototype.tryLoadData = function () {
-        var _a, _b;
+        var _a, _b, _c, _d;
+        (_a = this.materialTemplate) === null || _a === void 0 ? void 0 : _a.cancelPendingFilter();
         var data = {
             pageNumber: this.processManager.pageNumber + 1,
             filter: this.processManager.filter,
             pageSize: this.processManager.pageSize,
             sortInfo: {
-                col: (_a = this.processManager.sortInfo) === null || _a === void 0 ? void 0 : _a.column.name,
-                type: (_b = this.processManager.sortInfo) === null || _b === void 0 ? void 0 : _b.sort,
+                col: (_b = this.processManager.sortInfo) === null || _b === void 0 ? void 0 : _b.column.name,
+                type: (_c = this.processManager.sortInfo) === null || _c === void 0 ? void 0 : _c.sort,
             },
         };
         if (typeof this.processManager.filter != "string" &&
             Object.keys(this.processManager.filter).length == 0) {
             delete data.filter;
         }
-        this.showUIProgress();
-        this._onSignalSourceCallback(__assign(__assign({}, data), { urlencoded: encodeURIComponent(JSON.stringify(data)) }));
+        try {
+            this.showUIProgress();
+            this._onSignalSourceCallback(__assign(__assign({}, data), { urlencoded: encodeURIComponent(JSON.stringify(data)) }));
+        }
+        catch (error) {
+            (_d = this.materialTemplate) === null || _d === void 0 ? void 0 : _d.setLoading(false);
+            throw error;
+        }
     };
     Grid.prototype.onSelectionChange = function () {
         var _a;
@@ -5672,15 +5778,18 @@ var GridGuide = /** @class */ (function () {
         if (this.actionSource !== source.item) {
             this.clearActionPreview();
             var shell = source.group.cloneNode(false);
-            var menu = source.menu.cloneNode(true);
+            var menu_1 = source.menu.cloneNode(true);
+            // The inert preview has its own layout, not the live popover's important viewport geometry.
+            ["position", "inset", "margin", "transform", "translate", "rotate", "scale", "transition",
+                "box-sizing", "max-width", "max-height", "overflow"].forEach(function (property) { return menu_1.style.removeProperty(property); });
             var originals_1 = Array.from(source.menu.querySelectorAll("[data-grid-action]"));
-            menu.querySelectorAll("[data-grid-action]").forEach(function (item, index) {
+            menu_1.querySelectorAll("[data-grid-action]").forEach(function (item, index) {
                 for (var node = originals_1[index]; node && node !== source.menu; node = node.parentElement) {
                     if (node.hidden || node.getAttribute("aria-hidden") === "true" || getComputedStyle(node).display === "none")
                         item.hidden = true;
                 }
             });
-            shell.append(menu);
+            shell.append(menu_1);
             shell.classList.add("show");
             // Preview only: never click a source trigger, move live nodes, or copy executable handlers.
             shell.querySelectorAll("script, iframe, object, embed, link, style, base, meta").forEach(function (node) { return node.remove(); });
@@ -5691,7 +5800,7 @@ var GridGuide = /** @class */ (function () {
                 });
                 node.tabIndex = -1;
             });
-            menu.hidden = false;
+            menu_1.hidden = false;
             var preview_1 = GridGuide_element("div", "bc-guide-action-preview");
             preview_1.setAttribute("inert", "");
             preview_1.setAttribute("aria-hidden", "true");
@@ -5700,7 +5809,7 @@ var GridGuide = /** @class */ (function () {
             this.dialog.prepend(preview_1);
             this.actionSource = source.item;
             this.actionPreview = preview_1;
-            this.actionItem = Array.from(menu.querySelectorAll("[data-grid-action]"))
+            this.actionItem = Array.from(menu_1.querySelectorAll("[data-grid-action]"))
                 .find(function (node) { return node.dataset.gridAction === source.item.dataset.gridAction; }) || null;
         }
         var viewport = window.visualViewport;
@@ -6034,7 +6143,11 @@ var MaterialTemplate = /** @class */ (function () {
         this.defaultLabels = defaultLabels;
         this.rows = [];
         this.source = [];
-        this.body = MaterialTemplate_element("div");
+        this.body = MaterialTemplate_element("div", "grid-data-body");
+        this.content = MaterialTemplate_element("div", "grid-data-content");
+        this.loadingOverlay = MaterialTemplate_element("div", "grid-loading-overlay");
+        this.loadingContent = MaterialTemplate_element("div", "grid-loading-content");
+        this.loadingMessage = MaterialTemplate_element("span", "grid-loading-message");
         this.sectionHeader = MaterialTemplate_element("div", "grid-section-header");
         this.headerContent = MaterialTemplate_element("div", "grid-header-content");
         this.toolbar = MaterialTemplate_element("div", "preview-toolbar");
@@ -6045,6 +6158,7 @@ var MaterialTemplate = /** @class */ (function () {
         this.selectedCount = MaterialTemplate_element("span", "selection-count");
         this.selectionSummary = MaterialTemplate_element("div", "selection-summary");
         this.mobileBulkActions = MaterialTemplate_element("div", "mobile-bulk-actions");
+        this.menuAnchors = new WeakMap();
         this.footer = MaterialTemplate_element("div", "pagination");
         this.resultCount = MaterialTemplate_element("span");
         this.pageLabel = MaterialTemplate_element("span");
@@ -6067,12 +6181,35 @@ var MaterialTemplate = /** @class */ (function () {
                 return;
             _this.container.querySelectorAll(".iconsOperations.show .iconsDetail").forEach(function (menu) {
                 var _a;
+                var anchor = _this.menuAnchors.get(menu);
+                if ((event === null || event === void 0 ? void 0 : event.type) === "scroll" && anchor && !(event.target instanceof Node && _this.container.contains(event.target))) {
+                    var bounds = anchor.element.getBoundingClientRect();
+                    // Ignore queued outer-page scrolls, retaining legacy dismissal for grid scrolling.
+                    if (bounds.left === anchor.bounds.left && bounds.top === anchor.bounds.top)
+                        return;
+                }
                 if (typeof menu.hidePopover === "function" && menu.matches(":popover-open"))
                     menu.hidePopover();
                 (_a = menu.closest(".iconsOperations")) === null || _a === void 0 ? void 0 : _a.classList.remove("show");
             });
         };
+        this.positionLoading = function () {
+            if (_this.loadingOverlay.hidden)
+                return;
+            // Center inside the visible part of a long table or mobile list, not below the fold.
+            var bounds = _this.body.getBoundingClientRect();
+            _this.loadingOverlay.style.top = "".concat(Math.max(0, -bounds.top), "px");
+            _this.loadingOverlay.style.bottom = "".concat(Math.max(0, bounds.bottom - innerHeight), "px");
+            _this.loadingOverlay.style.left = "".concat(Math.max(0, -bounds.left), "px");
+            _this.loadingOverlay.style.right = "".concat(Math.max(0, bounds.right - innerWidth), "px");
+        };
         var options = owner.options;
+        this.loadingOverlay.hidden = true;
+        this.loadingOverlay.setAttribute("role", "status");
+        this.loadingOverlay.setAttribute("aria-live", "polite");
+        this.loadingOverlay.append(this.loadingContent, this.loadingMessage);
+        this.content.setAttribute("aria-busy", "false");
+        this.body.append(this.content, this.loadingOverlay);
         this.columns = Object.entries(options.columns || {}).map(function (_a) {
             var name = _a[0], definition = _a[1];
             return (__assign({ name: name, title: name, source: name, sort: options.sorting, filter: true, type: src_enum/* ColumnType */.$.data }, (typeof definition === "string" ? { title: definition } : definition)));
@@ -6114,13 +6251,11 @@ var MaterialTemplate = /** @class */ (function () {
         var input = this.queryInput;
         input.placeholder = this.label("searchPlaceholder", "") || "جستجو در داده‌ها";
         input.setAttribute("aria-label", input.placeholder);
-        input.addEventListener("input", function () {
+        this.bindTextFilter(input, function () {
             _this.process.query = input.value.toLowerCase();
             if (_this.remoteSearch && options.filter === "simple")
                 _this.process.filter = _this.process.query;
-            _this.process.pageNumber = 0;
-            _this.process.applyUserAction(_this.headerFilters ? "text" : "select");
-        });
+        }, function () { return _this.headerFilters ? "text" : "select"; });
         this.search.append(this.icon("searchIcon"), input, MaterialTemplate_element("kbd", "", "⌘ K"));
         this.filterButton = MaterialTemplate_element("button", "button button-outlined advanced-filter-button");
         this.filterButton.type = "button";
@@ -6149,6 +6284,7 @@ var MaterialTemplate = /** @class */ (function () {
         this.selectionSummary.append(this.selectedCount, this.mobileBulkActions, this.clearSelection);
         this.settingsButton = this.iconButton("settingsIcon", this.label("tableSettings", "تنظیمات جدول"), function () { var _a, _b; return (_b = (_a = _this.presentation).onSettings) === null || _b === void 0 ? void 0 : _b.call(_a); });
         toolbar.append(this.search, MaterialTemplate_element("div", "toolbar-spacer"), this.selectionSummary, this.settingsButton);
+        this.appendToolbarActions();
         if (options.refresh) {
             var refreshContainer = MaterialTemplate_element("div");
             refreshContainer.setAttribute("data-bc-refresh-container", "");
@@ -6253,20 +6389,18 @@ var MaterialTemplate = /** @class */ (function () {
                 targets_1["column.".concat(index)] = function () { return _this.guideColumnTarget(column); };
             });
             this.guide = new grid_GridGuide(container, initialGuideConfig, targets_1, options.culture.labels);
-            var help_1 = MaterialTemplate_element("button", "button button-outlined guide-start-button");
-            help_1.type = "button";
-            help_1.title = this.label("guide", "راهنما");
-            help_1.setAttribute("aria-label", help_1.title);
-            help_1.append(this.icon("helpIcon"), MaterialTemplate_element("span", "guide-start-copy", " ".concat(help_1.title)));
-            help_1.addEventListener("click", function () {
-                var _a;
-                var config = makeGuideConfig();
-                if (config)
-                    (_a = _this.guide) === null || _a === void 0 ? void 0 : _a.start(help_1, config);
-            });
-            help_1.dataset.guideStart = "";
-            this.guideButton = help_1;
-            toolbar.append(help_1);
+            this.guideConfig = makeGuideConfig;
+            if (!document.body.hasAttribute("data-bc-bp-level") && !document.querySelector("[data-bp-panel-guide]")) {
+                var help_1 = MaterialTemplate_element("button", "button button-outlined guide-start-button");
+                help_1.type = "button";
+                help_1.title = this.label("guide", "راهنما");
+                help_1.setAttribute("aria-label", help_1.title);
+                help_1.append(this.icon("helpIcon"), MaterialTemplate_element("span", "guide-start-copy", " ".concat(help_1.title)));
+                help_1.addEventListener("click", function () { return _this.openGuide(help_1); });
+                help_1.dataset.guideStart = "";
+                this.guideButton = help_1;
+                toolbar.append(help_1);
+            }
         }
         this.createFooter();
         this.mobileSelectAll.type = "checkbox";
@@ -6313,12 +6447,24 @@ var MaterialTemplate = /** @class */ (function () {
                                 target.classList.remove("show");
                         });
                     }
+                    // Legacy widget offsets (including !important) must not reposition a viewport popover.
+                    Object.entries({ position: "fixed", inset: "auto", margin: "0", transform: "none", translate: "none",
+                        rotate: "none", scale: "none", transition: "none", "box-sizing": "border-box",
+                        "max-width": "calc(100vw - 16px)", "max-height": "calc(100vh - 16px)", overflow: "auto" })
+                        .forEach(function (_a) {
+                        var property = _a[0], value = _a[1];
+                        return menu.style.setProperty(property, value, "important");
+                    });
                     if (!menu.matches(":popover-open"))
                         menu.showPopover();
-                    var anchor = (target.querySelector(".icon") || target).getBoundingClientRect();
+                    var trigger = target.querySelector(".icon") || target;
+                    var anchor = trigger.getBoundingClientRect();
+                    _this.menuAnchors.set(menu, { element: trigger, bounds: anchor });
                     var bounds = menu.getBoundingClientRect();
-                    menu.style.left = "".concat(Math.max(8, Math.min(anchor.left + (anchor.width - bounds.width) / 2, innerWidth - bounds.width - 8)), "px");
-                    menu.style.top = "".concat(Math.max(8, Math.min(anchor.bottom + 4, innerHeight - bounds.height - 8)), "px");
+                    var top_1 = anchor.bottom + 4 + bounds.height > innerHeight - 8 && anchor.top - bounds.height - 4 >= 8
+                        ? anchor.top - bounds.height - 4 : Math.max(8, Math.min(anchor.bottom + 4, innerHeight - bounds.height - 8));
+                    menu.style.setProperty("left", "".concat(Math.max(8, Math.min(anchor.left + (anchor.width - bounds.width) / 2, innerWidth - bounds.width - 8)), "px"), "important");
+                    menu.style.setProperty("top", "".concat(top_1, "px"), "important");
                 };
                 for (var _i = 0, changes_1 = changes; _i < changes_1.length; _i++) {
                     var target = changes_1[_i].target;
@@ -6326,13 +6472,20 @@ var MaterialTemplate = /** @class */ (function () {
                 }
             });
             this.menuObserver.observe(container, { subtree: true, attributes: true, attributeFilter: ["class"] });
-            container.addEventListener("scroll", this.closeMenus, true);
+            window.addEventListener("scroll", this.closeMenus, true);
+            window.addEventListener("resize", this.closeMenus);
         }
         if (options.paging)
             container.append(this.footer);
         container.classList.toggle("has-pagination", Boolean(options.paging));
         this.updatePresentation(options.presentation || {});
     }
+    MaterialTemplate.prototype.openGuide = function (trigger) {
+        var _a, _b;
+        var config = (_a = this.guideConfig) === null || _a === void 0 ? void 0 : _a.call(this);
+        if (config)
+            (_b = this.guide) === null || _b === void 0 ? void 0 : _b.start(trigger, config);
+    };
     Object.defineProperty(MaterialTemplate.prototype, "presentation", {
         get: function () { return this.owner.options.presentation || {}; },
         enumerable: false,
@@ -6403,12 +6556,55 @@ var MaterialTemplate = /** @class */ (function () {
         var suffix = "\n".concat(this.label("firstRowExample", "نمونه از ردیف اول"), ": ").concat(example);
         return description.slice(0, Math.max(0, 2000 - suffix.length)) + suffix;
     };
+    MaterialTemplate.prototype.setLoading = function (active) {
+        var _a;
+        var loader = this.owner.options.loader;
+        var loading = active && Boolean(loader);
+        this.loadingContent.replaceChildren();
+        if (loading) {
+            this.closeMenus();
+            if (typeof loader === "function")
+                this.loadingContent.innerHTML = loader();
+            else if (typeof loader === "string") {
+                var image = MaterialTemplate_element("img", "grid-loading-image");
+                image.alt = "";
+                image.src = loader;
+                this.loadingContent.append(image);
+            }
+            else {
+                var indicator = MaterialTemplate_element("div", "grid-loading-default");
+                indicator.setAttribute("aria-hidden", "true");
+                this.loadingContent.append(indicator);
+            }
+        }
+        this.loadingMessage.textContent = loading
+            ? this.label("loading", this.owner.options.direction === "ltr" ? "Loading..." : "در حال بارگذاری...") : "";
+        this.loadingOverlay.hidden = !loading;
+        this.body.toggleAttribute("data-process", loading);
+        this.content.setAttribute("aria-busy", String(loading));
+        (_a = this.container.querySelector(".refresh-button")) === null || _a === void 0 ? void 0 : _a.setAttribute("aria-busy", String(loading));
+        if (loading) {
+            if (this.body.offsetHeight < 96)
+                this.body.style.minHeight = "96px";
+            window.addEventListener("scroll", this.positionLoading, true);
+            window.addEventListener("resize", this.positionLoading);
+            this.positionLoading();
+        }
+        else {
+            this.body.style.minHeight = "";
+            window.removeEventListener("scroll", this.positionLoading, true);
+            window.removeEventListener("resize", this.positionLoading);
+        }
+    };
     MaterialTemplate.prototype.dispose = function () {
         var _a, _b;
+        this.cancelPendingFilter();
+        this.setLoading(false);
         (_a = this.guide) === null || _a === void 0 ? void 0 : _a.close();
         this.closeMenus();
         (_b = this.menuObserver) === null || _b === void 0 ? void 0 : _b.disconnect();
-        this.container.removeEventListener("scroll", this.closeMenus, true);
+        window.removeEventListener("scroll", this.closeMenus, true);
+        window.removeEventListener("resize", this.closeMenus);
         this.container.classList.remove("preview-content", "has-pagination");
         this.container.removeAttribute("data-bc-grid-template");
         this.container.removeAttribute("data-bc-filter-mode");
@@ -6474,8 +6670,14 @@ var MaterialTemplate = /** @class */ (function () {
         return button;
     };
     MaterialTemplate.prototype.setSource = function (source) {
+        var _this = this;
         this.source = source;
-        this.createFilters();
+        // Keep text inputs mounted while server replies replace rows.
+        this.filters.querySelectorAll("select[data-panel-filter]").forEach(function (select) {
+            var column = _this.columns.find(function (column) { return column.name === select.dataset.panelFilter; });
+            if (column)
+                _this.populateFilterSelect(select, column);
+        });
         this.createQuickFilters();
     };
     MaterialTemplate.prototype.createQuickFilters = function () {
@@ -6563,8 +6765,9 @@ var MaterialTemplate = /** @class */ (function () {
         this.process.applyUserAction(this.headerFilters ? "text" : "select");
     };
     MaterialTemplate.prototype.updatePresentation = function (presentation) {
+        var _a;
         this.owner.options.presentation = __assign(__assign({}, this.presentation), presentation);
-        this.search.style.display = this.presentation.search === false ? "none" : "";
+        this.search.style.display = ((_a = this.presentation.search) !== null && _a !== void 0 ? _a : (this.owner.options.filter === "simple")) ? "" : "none";
         this.settingsButton.style.display = this.presentation.onSettings ? "" : "none";
         this.createFilters();
         this.updateFilterButton();
@@ -6577,9 +6780,117 @@ var MaterialTemplate = /** @class */ (function () {
             !child.classList.contains("toolbar-spacer") && !child.hidden && child.style.display !== "none"; });
         this.toolbar.style.display = hasTools ? "" : "none";
     };
+    MaterialTemplate.prototype.appendToolbarActions = function () {
+        var _this = this;
+        var actions = this.owner.options.toolbarActions;
+        if (!Array.isArray(actions))
+            return;
+        var ids = new Set();
+        var _loop_2 = function (action) {
+            var _a;
+            if (typeof (action === null || action === void 0 ? void 0 : action.id) !== "string" || typeof action.label !== "string" ||
+                !action.id.trim() || !action.label.trim() || typeof action.onClick !== "function")
+                return "continue";
+            var id = action.id.trim();
+            if (ids.has(id))
+                return "continue";
+            ids.add(id);
+            var button = MaterialTemplate_element("button", "button button-outlined grid-toolbar-action", action.label);
+            button.type = "button";
+            button.dataset.gridToolbarAction = id;
+            var classes = Array.isArray(action.cssClass) ? action.cssClass : [action.cssClass];
+            for (var _b = 0, classes_1 = classes; _b < classes_1.length; _b++) {
+                var value = classes_1[_b];
+                if (typeof value === "string")
+                    (_a = button.classList).add.apply(_a, value.split(/[\t\n\f\r ]+/).filter(Boolean));
+            }
+            var icon = void 0;
+            if (typeof action.icon === "string" && /^lni-[a-z0-9-]+$/.test(action.icon)) {
+                icon = MaterialTemplate_element("i", "lni " + action.icon);
+            }
+            else if (typeof action.icon === "function") {
+                // Trusted widget code supplies a fresh icon node, not an HTML string.
+                try {
+                    var node = action.icon();
+                    if ((node instanceof SVGSVGElement || node instanceof HTMLImageElement) && !node.parentNode)
+                        icon = node;
+                }
+                catch (error) {
+                    console.warn("Grid toolbar icon could not be created:", id, error);
+                }
+            }
+            if (icon) {
+                icon.classList.add("grid-toolbar-action-icon");
+                icon.setAttribute("aria-hidden", "true");
+                icon.removeAttribute("tabindex");
+                if (icon instanceof SVGSVGElement)
+                    icon.setAttribute("focusable", "false");
+                if (icon instanceof HTMLImageElement)
+                    icon.alt = "";
+                button.prepend(icon);
+            }
+            var onClick = action.onClick;
+            button.addEventListener("click", function (event) { return onClick({ event: event, selectedRows: _this.owner.getSelectedRows() }); });
+            this_1.toolbar.append(button);
+        };
+        var this_1 = this;
+        for (var _i = 0, actions_1 = actions; _i < actions_1.length; _i++) {
+            var action = actions_1[_i];
+            _loop_2(action);
+        }
+    };
     MaterialTemplate.prototype.filterValues = function (column) {
         var _a;
         return ((_a = column.filterData) === null || _a === void 0 ? void 0 : _a.fixValues) || Array.from(new Set(this.source.map(function (row) { var _a; return String((_a = (typeof column.source === "function" ? column.source(row) : row[column.source])) !== null && _a !== void 0 ? _a : ""); }))).filter(Boolean).map(function (value) { return ({ id: value, value: value }); });
+    };
+    MaterialTemplate.prototype.cancelPendingFilter = function () {
+        clearTimeout(this.filterTimer);
+        this.filterTimer = undefined;
+    };
+    MaterialTemplate.prototype.bindTextFilter = function (input, update, type) {
+        var _this = this;
+        var remote = this.remoteSearch && Boolean(this.owner.options.paging);
+        var apply = function () {
+            _this.cancelPendingFilter();
+            _this.process.pageNumber = 0;
+            _this.process.applyUserAction(type());
+        };
+        var queue = function () {
+            update();
+            _this.process.pageNumber = 0;
+            if (remote) {
+                _this.cancelPendingFilter();
+                _this.filterTimer = setTimeout(apply, 300);
+            }
+            else
+                apply();
+        };
+        input.addEventListener("input", function (event) { if (!event.isComposing)
+            queue(); });
+        input.addEventListener("compositionend", queue);
+        if (remote)
+            input.addEventListener("keydown", function (event) {
+                if (event.key !== "Enter" || event.isComposing)
+                    return;
+                event.preventDefault();
+                if (_this.filterTimer !== undefined)
+                    apply();
+            });
+    };
+    MaterialTemplate.prototype.updateColumnFilter = function (name, value) {
+        var filters = typeof this.process.filter === "object" ? __assign({}, this.process.filter) : {};
+        if (value)
+            filters[name] = value.toLowerCase();
+        else
+            delete filters[name];
+        this.process.filter = filters;
+        this.updateFilterButton();
+    };
+    MaterialTemplate.prototype.populateFilterSelect = function (select, column) {
+        var label = this.filterMode === "header" ? this.label("allItems", "همه موارد") : this.label("all", "همه");
+        select.replaceChildren(new Option(label, ""));
+        this.filterValues(column).forEach(function (value) { return select.add(new Option(String(value.value), String(value.id))); });
+        this.restoreFilterValue(select, column.name);
     };
     MaterialTemplate.prototype.restoreFilterValue = function (control, name) {
         var _a, _b, _c;
@@ -6600,19 +6911,11 @@ var MaterialTemplate = /** @class */ (function () {
             }
             var select = MaterialTemplate_element("select");
             select.setAttribute("aria-label", _this.columnTitle(column));
-            select.append(new Option(_this.label("allItems", "همه موارد"), ""));
-            var values = _this.filterValues(column);
-            values.forEach(function (value) { return select.append(new Option(String(value.value), String(value.id))); });
-            _this.restoreFilterValue(select, column.name);
+            select.dataset.panelFilter = column.name;
+            _this.populateFilterSelect(select, column);
             select.addEventListener("change", function () {
-                if (typeof _this.process.filter !== "object")
-                    _this.process.filter = {};
-                if (select.value)
-                    _this.process.filter[column.name] = select.value.toLowerCase();
-                else
-                    delete _this.process.filter[column.name];
+                _this.updateColumnFilter(column.name, select.value);
                 _this.process.pageNumber = 0;
-                _this.updateFilterButton();
                 _this.process.applyUserAction(_this.headerFilters ? "text" : "select");
             });
             label.append(MaterialTemplate_element("span", "", _this.columnTitle(column)), select);
@@ -6691,7 +6994,8 @@ var MaterialTemplate = /** @class */ (function () {
         var focused = this.body.contains(document.activeElement) && (document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLSelectElement)
             ? document.activeElement : null;
         var focusKey = focused === null || focused === void 0 ? void 0 : focused.dataset.columnFilter;
-        var selection = focused instanceof HTMLInputElement && ["text", "search"].includes(focused.type) ? [focused.selectionStart, focused.selectionEnd] : null;
+        var selection = focused instanceof HTMLInputElement && ["text", "search"].includes(focused.type)
+            ? { value: focused.value, start: focused.selectionStart, end: focused.selectionEnd, direction: focused.selectionDirection } : null;
         var scrollLeft = ((_a = this.body.querySelector(".table-wrap")) === null || _a === void 0 ? void 0 : _a.scrollLeft) || 0;
         this.closeMenus();
         this.rows = rows;
@@ -6845,15 +7149,18 @@ var MaterialTemplate = /** @class */ (function () {
             row._uiElement = null;
             body.append(row.uiElement);
         });
-        this.body.replaceChildren(wrapper);
+        this.content.replaceChildren(wrapper);
         if (view === "table")
             wrapper.scrollLeft = scrollLeft;
         if (focusKey) {
             var input = Array.from(this.body.querySelectorAll(".header-filter"))
                 .find(function (input) { return input.dataset.columnFilter === focusKey; });
+            if (input instanceof HTMLInputElement && selection && ["text", "search"].includes(input.type)) {
+                if (this.remoteSearch)
+                    input.value = selection.value;
+                input.setSelectionRange(selection.start, selection.end, selection.direction);
+            }
             input === null || input === void 0 ? void 0 : input.focus({ preventScroll: true });
-            if (input instanceof HTMLInputElement && selection)
-                input.setSelectionRange(selection[0], selection[1]);
         }
         if (!rows.length && this.owner.options.noData) {
             var empty = MaterialTemplate_element("div", "empty-state");
@@ -6868,6 +7175,7 @@ var MaterialTemplate = /** @class */ (function () {
             wrapper.append(empty);
         }
         this.syncSelection();
+        this.positionLoading();
     };
     MaterialTemplate.prototype.createHeaderFilterField = function (column) {
         var _this = this;
@@ -6896,39 +7204,32 @@ var MaterialTemplate = /** @class */ (function () {
         var select = typed && ((_a = column.filterData) === null || _a === void 0 ? void 0 : _a.type) === "select";
         var control = select ? MaterialTemplate_element("select", "header-filter") : MaterialTemplate_element("input", "header-filter");
         if (control instanceof HTMLSelectElement) {
-            control.append(new Option(this.label("all", "همه"), ""));
-            this.filterValues(column).forEach(function (value) { return control.append(new Option(String(value.value), String(value.id))); });
+            this.populateFilterSelect(control, column);
         }
         else {
             control.type = typed && ((_b = column.filterData) === null || _b === void 0 ? void 0 : _b.inputType) === "date" ? "date" : typed ? "search" : "text";
             if (typed && ((_c = column.filterData) === null || _c === void 0 ? void 0 : _c.inputType) === "number")
                 control.inputMode = "decimal";
             control.placeholder = typed ? this.label("columnSearch", "جستجو...") : this.columnTitle(column);
+            this.restoreFilterValue(control, column.name);
         }
         control.setAttribute("aria-label", this.columnTitle(column));
         if (inPanel)
             control.dataset.panelFilter = column.name;
         else
             control.dataset.columnFilter = column.name;
-        this.restoreFilterValue(control, column.name);
+        var update = function () { return _this.updateColumnFilter(column.name, control.value); };
         var apply = function () {
-            if (typeof _this.process.filter !== "object")
-                _this.process.filter = {};
-            if (control.value)
-                _this.process.filter[column.name] = control.value.toLowerCase();
-            else
-                delete _this.process.filter[column.name];
+            update();
             _this.process.pageNumber = 0;
-            _this.updateFilterButton();
             _this.process.applyUserAction("text");
         };
-        if (select)
+        if (control instanceof HTMLSelectElement)
             control.addEventListener("change", apply);
-        else {
-            control.addEventListener("input", function (event) { if (!event.isComposing)
-                apply(); });
-            control.addEventListener("compositionend", apply);
-        }
+        else if (control.type === "date")
+            control.addEventListener("input", apply);
+        else
+            this.bindTextFilter(control, update, function () { return "text"; });
         return control;
     };
     MaterialTemplate.prototype.cell = function (row, column, tag) {

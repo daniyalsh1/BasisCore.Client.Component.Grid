@@ -4,9 +4,23 @@
 
 - Upstream baseline: `ede9f9a03aaf329c5e01d25d665fd1e53c88cfb1`, version 1.4.2.
 - Core on `basisfly/template4-core`: `1.5.0-rc.1` at `30e0aae`, without Guide.
-- Additive Guide candidate on `master`: `1.6.0-rc.1`, prepared on
+- Additive Guide candidate on `master`: `1.6.0-rc.9`, prepared on
   `basisfly/template4-guide` and based on that Core commit. No changes to the
   processing managers or legacy templates.
+- RC.2 restores legacy global-search visibility: only `filter: 'simple'` shows
+  it by default. An explicit `presentation.search` still overrides this rule.
+- RC.3 isolates managed HTML operation menus from legacy positioning CSS,
+  including important offsets. Native row/bulk HTML and handlers are preserved.
+- RC.4 connects the existing refresh/source progress hooks to Template 4 and
+  supports boolean, image-URL and trusted callback loaders without widget edits.
+- RC.5 styles legacy HTML operation menus in mobile rows without requiring
+  the widget's table-only CSS or changing its action handlers.
+- RC.6 keeps table hover and selection colors on the cells so they follow
+  the rounded corners, without changing selection or menu behavior.
+- RC.7 also isolates those table rows from the BasisPanel theme's legacy
+  `[data-sys-tr]` fills while retaining the row marker for integrations.
+- RC.9 keeps server-side text filters focused across incoming results and
+  debounces text requests by 300 ms; Enter flushes immediately.
 - Full experimental snapshot: branch `basisfly/template4-with-guide`, commit
   `ada5e1f`. Its historical 1.4.2 package number is not a new published release.
 - No push, package publication or upstream PR is performed by the release check.
@@ -48,7 +62,9 @@ compatibility when arbitrary old widgets switch to Template 4.
 - Artifact assertions verify Guide runtime/styles/options in every shipped
   component bundle and the public declarations, with synchronized version identity.
 - 216 legacy comparisons against a freshly built baseline; 72 original files
-  and 24 Grid methods are checked unchanged before browser comparisons.
+  and 23 Grid methods are checked unchanged before browser comparisons. The
+  shared refresh hook additionally clears only Template 4 loading on synchronous
+  exceptions, then rethrows the original error; legacy behavior is retained.
 - Core browser suites: real BasisCore mount/reset, header HTML, filter modes,
   English/LTR, mobile bounds/touch, radio/multi selection, HTML menus, native
   refresh selectors, server/mix callback fixtures and export success/failure.
@@ -69,7 +85,7 @@ backend behavior are not certified by these local tests.
 Changing only `culture.template` is not sufficient for every widget. Existing
 limitations remain: remote autocomplete/link options, remote select payloads
 (`{id,value}` versus plain values), debounce and combined server search,
-`editMode`, `widthCard`/legacy mode buttons, custom loaders, implicit columns,
+`editMode`, `widthCard`/legacy mode buttons, implicit columns,
 legacy mobile slot mappings and arbitrary external DOM/lifecycle dependencies.
 Use templates 1-3 for unsupported workflows; see [configuration](template4.md).
 

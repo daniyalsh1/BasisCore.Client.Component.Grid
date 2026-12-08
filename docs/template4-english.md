@@ -20,7 +20,7 @@ for assistive technology. Dates/currencies belong to the host cell renderer.
 const englishLabels = {
   pageSize: 'Rows per page', search: 'Search', searchPlaceholder: 'Search routes...',
   chooseItem: 'All items', goto: 'Page', information: 'Showing ${from} to ${to} of ${total}',
-  noData: 'No results found', refresh: 'Refresh', quickFilters: 'Quick filters',
+  noData: 'No results found', refresh: 'Refresh', loading: 'Loading...', quickFilters: 'Quick filters',
   clearSelection: 'Clear selection', actions: 'Actions', tableSettings: 'Table settings',
   exportFailed: 'The download failed. Please try again.', selectAll: 'Select all', select: 'Select',
   sort: 'Sort', sourceOrder: 'Original order', all: 'All', allData: 'in all routes', allItems: 'All items',

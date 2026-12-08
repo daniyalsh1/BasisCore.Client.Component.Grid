@@ -79,6 +79,12 @@ const settle = page => page.evaluate(() => new Promise(resolve => requestAnimati
     // Native light-dismiss/scroll may close an open popover; the original HTML and handlers survive.
     await page.locator('[data-guide-start]').click();
     await page.locator('.bc-guide-next').click();
+    await settle(page);
+    const reusedPreview=page.locator('.bc-guide-action-preview');
+    assert.equal(await reusedPreview.locator('[data-grid-action-menu]').evaluate(menu=>getComputedStyle(menu).position),'static','A previously opened live menu must not carry viewport coordinates into its guide preview');
+    const previewBounds=await reusedPreview.boundingBox();
+    const previewAction=await reusedPreview.locator('[data-grid-action="delete"]').boundingBox();
+    assert(previewAction.x>=previewBounds.x&&previewAction.y>=previewBounds.y&&previewAction.x+previewAction.width<=previewBounds.x+previewBounds.width+1&&previewAction.y+previewAction.height<=previewBounds.y+previewBounds.height+1,'Guide preview action escaped its own menu');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.mobile-row:first-child [data-grid-action="delete"]').getAttribute('onclick'),"sampleAction('delete')");
     await page.locator('[data-guide-start]').click();

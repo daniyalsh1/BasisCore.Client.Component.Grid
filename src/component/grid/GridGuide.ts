@@ -100,6 +100,9 @@ export default class GridGuide {
       this.clearActionPreview();
       const shell = source.group.cloneNode(false) as HTMLElement;
       const menu = source.menu.cloneNode(true) as HTMLElement;
+      // The inert preview has its own layout, not the live popover's important viewport geometry.
+      ["position", "inset", "margin", "transform", "translate", "rotate", "scale", "transition",
+        "box-sizing", "max-width", "max-height", "overflow"].forEach(property => menu.style.removeProperty(property));
       const originals = Array.from(source.menu.querySelectorAll<HTMLElement>("[data-grid-action]"));
       menu.querySelectorAll<HTMLElement>("[data-grid-action]").forEach((item, index) => {
         for (let node: HTMLElement | null = originals[index]; node && node !== source.menu; node = node.parentElement) {

@@ -104,7 +104,9 @@ Desktop guidance includes the column header and first current row; mobile
 highlights the corresponding label/value group. `optional: true` skips missing
 targets; a required missing target shows a notice instead. No action executes.
 Read the [JSON guide](guides/flight-routes.md), [HTML action contract](guides/actions.md)
-and [English labels](template4-english.md) before authoring a tour.
+and [English labels](template4-english.md) before authoring a tour. The
+[complete guide reference](guides/grid-guide.md) documents the runtime contract,
+configuration, target resolution and limitations.
 
 ## Styles And Lifecycle
 
